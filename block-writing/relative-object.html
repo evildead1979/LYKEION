@@ -277,7 +277,7 @@ const STEPS=[
   blocks:[['Early native Americans','초기 아메리카 원주민들은','S'],['had to make','만들어야 했다','V'],['everything','모든 것을','O'],['⟦they needed|what they needed⟧','자신들이 필요로 하는','M']],
   tip:'everything 뒤 <b>(that)</b> they needed. 앞에 명사가 있으니 what ✗(what은 선행사를 품은 관계사, 4-2에서).'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'[건강에 대한] {우리의 커져 가는 관심은} [⟨우리가⟩ ⟪먹는⟫] 방식에 영향을 미쳐 왔다.',kv:'미쳐 왔다',showKo:false,src:'G2-2013-09-37',
-  blocks:[['Our growing concern','우리의 커져 가는 관심은','S'],['with health','건강에 대한','M'],['⟦has|have⟧ affected','영향을 미쳐 왔다','V'],['the way','방식에','O'],['we eat','우리가 먹는','M'],['the way how','방식에','XO']],
+  blocks:[['Our growing concern','우리의 커져 가는 관심은','S'],['with health','건강에 대한','M'],['⟦has|have⟧ affected','영향을 미쳐 왔다','V'],['the ⟦way|way how⟧','방식에','O'],['we eat','우리가 먹는','M']],
   tip:'concern(단수) → <b>has</b> affected. "~하는 방식" = <b>the way + 주어 + 동사</b>(the way how ✗).',
   adv:{tag:'3칸 · 뜻 빼기 (실전반 심화: 관계절 + 본동사)',ko:'[이야기 한 편을 출판해서 ⟨그가⟩ ⟪받은⟫] {칭찬은} 그의 인생 전체를 바꾸었다.',kv:'바꾸었다',src:'G1-2017-06-35',
    blocks:[['The praise','칭찬은','S'],['that he ⟦received|received it|receiving|was received⟧ from getting one story in print','이야기 한 편을 출판해서 그가 받은','M'],['⟦changed|was changed⟧','바꾸었다','V'],['his whole life','그의 인생 전체를','O']],
@@ -463,7 +463,7 @@ function check(){const st=cs(),fb=()=>$('#fb');
 function judge(arr,len,fn){if(arr.length<len&&arr.every((it,k)=>fn(it,k)))return 'short';let w=[];arr.forEach((it,k)=>{if(!fn(it,k))w.push(k)});return w.length?w:null}
 function bad(w,laneId){const arr=laneId==='lane-kans'?state.kans:state.ans;
   if(w!=='short')w.forEach(k=>arr[k].wrong=true);render();const f=$('#fb');f.className='feedback bad';
-  f.textContent=w==='short'?'블록을 모두 놓아야 해요.':(w.every(k=>arr[k].i===k&&!chOk(arr[k]))?'빨간 테두리 블록 속 동사 형태를 다시 고르세요.':'빨간 테두리 블록의 위치나 형태를 다시 생각해 보세요.');
+  f.textContent=w==='short'?'블록을 모두 놓아야 해요.':(w.every(k=>arr[k].i===k&&!chOk(arr[k]))?'빨간 테두리 블록 속 단어를 다시 고르세요.':'빨간 테두리 블록의 위치나 형태를 다시 생각해 보세요.');
   const l=document.getElementById(laneId);if(l){l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad')}}
 
 let mstyle='box';try{mstyle=localStorage.getItem('mstyle')||'box'}catch(e){}if(mstyle==='arrow')mstyle='box';
