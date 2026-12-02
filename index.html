@@ -81,6 +81,7 @@ h1 em{font-style:normal;color:var(--orange)}
 .mix{display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px);flex:1;padding:clamp(8px,1.1vh,14px) 0}
 .lab{white-space:nowrap;color:var(--orange);font-weight:800;letter-spacing:.12em;font-size:clamp(11px,.8vw,15px)}
 .s1lab{color:var(--red);margin-top:clamp(4px,.8vh,10px)}
+.s2lab{margin-top:calc(clamp(4px,.8vh,10px) - 2px)}
 .s1 .lab em{color:var(--ink)}
 .lab em{font-style:normal;letter-spacing:0;color:var(--fg);margin-left:.35em;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -188,9 +189,9 @@ const S1=[
   {no:4,theme:'절 넣기',pts:[['명사절 that','block-writing/that-clause.html'],['명사절 what','block-writing/what-clause.html'],['간접의문문','block-writing/embedded-question.html']]},
 ];
 const S2=[
-  {no:5,theme:'뼈대 + 꾸밈',from:['WEEK01','WEEK03'],what:'꾸밈이 붙은 긴 주어로|문장 쌓기'},
-  {no:6,theme:'뼈대 + 절',from:['WEEK02','WEEK04'],what:'동사 뒤에 절을 넣어|문장 쌓기'},
-  {no:7,theme:'실전 조건영작',from:['전체 블록'],what:'학교식 〈보기〉|조건영작과 재진단'},
+  {no:5,theme:'뼈대 + 꾸밈',mix:'1·3주 조합',pts:[['긴 주어 +|관계절 수일치','block-writing/double-agreement.html'],['꾸밈 +|수동태','block-writing/passive-modifier.html'],['분사 꾸밈 주어|+ 본동사','block-writing/participle-subject.html']]},
+  {no:6,theme:'뼈대 + 절',mix:'2·4주 조합',pts:[['It is said that|· It is 형 that','block-writing/it-is-said.html'],['동사 + that절|속 긴 주어','block-writing/that-clause-subject.html'],['5형식·사역|+ 관계절·what','block-writing/object-complement.html']]},
+  {no:7,theme:'실전 조건영작',mix:'전체 조합',pts:[['What 주어|+ 수동·수일치','block-writing/what-subject.html'],['간접의문문|+ 수동·꾸밈','block-writing/embedded-passive.html'],['가목적어 it ·|have O p.p.','block-writing/it-object-have.html']]},
 ];
 const row=(n,h,ix,x='')=>`<a class="pt ready" href="${h}"${x}><span class="ix">${ix}</span><span class="nm">${ch(n)}</span><span class="go">▶</span></a>`;
 const ch=(t)=>t.split("|").map(x=>`<span class="u">${x}</span>`).join(" ");
@@ -200,7 +201,7 @@ document.getElementById('board').innerHTML=
  `<section class="season s1"><div class="shead"><b>SEASON 1</b><i>1월 · 4주</i><span>어법 한 포인트씩 정복</span><span class="cg"><button class="on" data-k="b">기초반</button><button data-k="a">실전반</button></span></div><div class="rounds">`+
  S1.map(r=>`<div class="round">${head(r)}<span class="lab s1lab">SINGLE BLOCK<em>· 단일 블록</em></span>${r.pts.map((p,j)=>{const ix=r.no+'-'+(j+1);return Array.isArray(p)?row(p[0],p[1],ix):row(p.b[0],p.b[1],ix,' data-c="b"')+row(p.a[0],p.a[1],ix,' data-c="a"')}).join('')}</div>`).join('')+`</div></section>`+
  `<section class="season s2"><div class="shead"><b>SEASON 2</b><i>2월 · 3주</i><span>여러 어법이 섞인 문장 정복</span></div><div class="rounds">`+
- S2.map(r=>`<div class="round">${head(r)}<div class="mix"><span class="lab">COMBO BLOCK<em>· 조합 블록</em></span><div class="chips">${r.from.map(f=>`<span class="chip${f==='전체 블록'?' all':''}">${f}</span>`).join('')}</div><p>${ch(r.what)}</p><span class="wait">준비 중</span></div></div>`).join('')+`</div></section>`;
+ S2.map(r=>`<div class="round">${head(r)}<span class="lab s2lab">COMBO BLOCK<em>· ${r.mix}</em></span>${r.pts.map((p,j)=>row(p[0],p[1],r.no+'-'+(j+1))).join('')}</div>`).join('')+`</div></section>`;
 </script>
 <script>(()=>{const s=document.querySelector('.s1');let k='b';try{k=localStorage.getItem('bwCls')||'b'}catch(e){}const set=v=>{s.dataset.cls=v;s.querySelectorAll('.cg button').forEach(b=>b.classList.toggle('on',b.dataset.k===v));try{localStorage.setItem('bwCls',v)}catch(e){}};s.querySelectorAll('.cg button').forEach(b=>b.onclick=()=>set(b.dataset.k));set(k)})()</script></body>
 </html>

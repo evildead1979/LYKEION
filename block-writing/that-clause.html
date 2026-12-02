@@ -84,6 +84,17 @@ main{overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:
 .blk .k{font:500 15px var(--ko);opacity:.85}
 .blk.kochip{font-family:var(--ko)}
 .blk.wrong{outline:3px solid var(--bad);outline-offset:2px}
+body{word-break:keep-all;overflow-wrap:break-word}
+/* 동사 고르기 블록: 1·2칸 위아래 2개(stack), 3칸~ 눌러서 형태 바꾸기(cycle) */
+.blk .e{display:inline-flex;align-items:center;gap:.3em;flex-wrap:wrap;justify-content:center}
+.ch{display:inline-flex;flex-direction:column;border:2px solid currentColor;border-radius:8px;overflow:hidden;line-height:1.15;font-size:.9em}
+.ch .o{padding:3px 12px;cursor:pointer}
+.ch .o+.o{border-top:2px solid currentColor}
+.ch .o.on{color:var(--bg);background:var(--fg)}
+.r-M .ch .o.on{background:var(--M)}.r-V .ch .o.on{background:var(--V-ink);color:var(--V-bg)}.r-S .ch .o.on{background:var(--S)}.r-O .ch .o.on{background:var(--O)}.r-C .ch .o.on{background:var(--C)}
+.ch .o.off{opacity:.35}
+.cy{display:inline-flex;align-items:center;gap:.25em;border:2px dashed currentColor;border-radius:8px;padding:2px 10px;cursor:pointer}
+.cy::after{content:'↻';font-size:.7em;opacity:.75}
 .r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V-ink);background:var(--V-bg)}
 .r-O{color:var(--O);background:var(--O-bg)}.r-C{color:var(--C);background:var(--C-bg)}.r-M{color:var(--M);background:var(--M-bg)}
 .r-N{color:var(--fg);background:var(--slot)}
@@ -109,7 +120,7 @@ main{overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:
 .bogi .bx{border:1.5px solid var(--line);border-radius:6px;padding:6px 12px;font:500 20px var(--en)}
 .bogi .t{font-weight:700;margin-right:6px}
 .cond{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:18px}
-textarea{width:100%;box-sizing:border-box;font:500 clamp(20px,2.2vw,28px) var(--en);padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--slot);color:var(--fg);resize:none}
+textarea{width:100%;box-sizing:border-box;flex:none;min-height:3.4em;font:500 clamp(20px,2.2vw,28px) var(--en);padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--slot);color:var(--fg);resize:none}
 textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wc{font-size:16px;color:var(--muted)}
 .model{border-left:4px solid var(--accent);padding:10px 16px;background:var(--slot);border-radius:0 10px 10px 0}
@@ -269,7 +280,7 @@ const STEPS=[
   blocks:[['The good news','좋은 소식은','S'],['is','~이다','V'],['that','~라는 것','C'],['cities are incredibly resilient','도시가 놀라울 만큼 회복력이 강하다','C'],['are','~이다','X'],['what','~것','XC']],
   tip:'news는 <b>단수</b> → is. "~은 …라는 것이다" = <b>주어 + is + that절</b>(보어).',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 명사 + 동격 that)',ko:'[군중의] {지혜는} 부분적으로 [⟨모든 판단이⟩ ⟪독립적이라는⟫] 사실에 의존한다.',kv:'의존한다',src:'G2-2016-06-40',
-   blocks:[['The wisdom','지혜는','S'],['of a crowd','군중의','M'],['partly relies on','부분적으로 의존한다','V'],['the fact','사실에','O'],['that all judgments are independent','모든 판단이 독립적이라는','M'],['which all judgments are independent','모든 판단이 독립적이라는','XM'],['partly rely on','부분적으로 의존한다','X']],
+   blocks:[['The wisdom','지혜는','S'],['of a crowd','군중의','M'],['partly relies on','부분적으로 의존한다','V'],['the fact','사실에','O'],['⟦that|which|what|where⟧ all judgments are independent','모든 판단이 독립적이라는','M'],['partly rely on','부분적으로 의존한다','X']],
    tip:'the fact <b>that</b> + 완전한 문장 = "~라는 사실"(동격). 뒤 문장이 완전하니 which ✗. 주어 wisdom 단수 → <b>relies</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · ~라는 것',what:'카드를 누르면 영어가 열립니다. that 뒤 문장이 완전한지 보세요.',type:'gallery',
   tabs:[['all','전체'],['O','목적어 that절'],['C','보어 that절']],
@@ -319,7 +330,8 @@ const STEPS=[
 
 const LABEL=Object.assign({S:'주어',V:'동사',O:'목적어',C:'보어',M:'수식',A:'부사구',X:'동사',T:'진짜 주어',P:'의미상 주어',B:'by 행위자'},PAGE.labels||{});
 const CAPLB=PAGE.capLabel||'◀ 앞 명사 꾸밈',KOCAP=PAGE.koCapLabel||'꾸밈 ▶';
-const core=st=>st.parts||st.blocks.filter(b=>b[2][0]!=='X');
+const chAns=t=>t.replace(/⟦([^|⟧]+)[^⟧]*⟧/g,'$1');
+const core=st=>st.parts||st.blocks.filter(b=>b[2][0]!=='X').map(b=>[chAns(b[0])].concat(b.slice(1)));
 const roleCls=r=>r[0]==='X'?(r.slice(1)||'V'):r;
 const srcLabel=id=>{if(!id)return '';const m=id.match(/^G(\d)-(\d{4})-(\d{2})-(\w+)/);return m?'고'+m[1]+' '+m[2]+'년 '+(+m[3])+'월 '+m[4]+'번':(id==='LK'?'리케이온 제작':id)};
 let gfilter='all',gopen=new Set(),gsel=0;
@@ -339,8 +351,25 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
   b.className='stair'+(s.num?' star':'')+(i===cur?' cur':'')+(done.has(i)?' done':'')+(i<minStep()?' skip':'');
   b.innerHTML='<span class="sn">'+(done.has(i)?'✓':(s.num||(i<3?i+1:i)))+'</span><span class="sl">'+s.name+'</span>';b.style.height=(30+i*7)+'px';b.title=s.tag;b.onclick=()=>{cur=i;initState();render()};el.appendChild(b)})}
 
+function chMode(){return cur<2?'stack':'cycle'}
+function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
+  if(item.ord)return item.ord;
+  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
-  b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');b.innerHTML=en+(showKo?'<span class="k">'+ko+'</span>':'');return b}
+  b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
+  const o=chOpts(item);
+  if(!o){b.innerHTML=en+(showKo?'<span class="k">'+ko+'</span>':'');return b}
+  const [pre,post]=en.split(/⟦[^⟧]+⟧/);const e=document.createElement('span');e.className='e';
+  e.append(pre);let c;
+  if(chMode()==='stack'){c=document.createElement('span');c.className='ch';
+    o.forEach((t,j)=>{const x=document.createElement('span');x.className='o'+(item.sel===j?' on':'')+(item.sel!=null&&item.sel!==j?' off':'');x.textContent=t;
+      x.onclick=ev=>{ev.stopPropagation();if(state.ok)return;item.sel=j;clearWrong();render()};c.appendChild(x)})}
+  else{c=document.createElement('span');c.className='cy';c.textContent=o[item.sel||0];
+    c.onclick=ev=>{ev.stopPropagation();if(state.ok)return;item.sel=((item.sel||0)+1)%o.length;clearWrong();render()}}
+  e.append(c,post);b.appendChild(e);if(showKo){const k=document.createElement('span');k.className='k';k.textContent=ko;b.appendChild(k)}
+  b.classList.add('hasch');return b}
+const chOk=it=>{const m=it.b[0].match(/⟦([^|⟧]+)/);return !m||(it.ord&&it.sel!=null&&it.ord[it.sel]===m[1])};
 
 function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:10px';
   const ll=document.createElement('div');ll.className='lane-label';ll.textContent=isKo?'영어 어순 한국어':'내 문장';
@@ -384,7 +413,8 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+st.what+'</span>';
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
   if(st.type==='blocks'){work.appendChild(lanes('pool','ans',st.showKo,false,'ok'))}
@@ -425,7 +455,7 @@ function check(){const st=cs(),fb=()=>$('#fb');
   if(st.type==='reorder'&&!state.koOk){const wrongAt=judge(state.kans,st.kochips.length,(it,k)=>it.b[2]===k);
     if(wrongAt===null){state.koOk=true;render();$('#fb').className='feedback ok';$('#fb').textContent='좋아요. 이 순서대로 영어 블록을 놓아 보세요.'}
     else bad(wrongAt,'lane-kans');return}
-  if(st.type==='blocks'||st.type==='reorder'){const wrongAt=judge(state.ans,core(st).length,(it,k)=>it.i===k&&it.b[2][0]!=='X');
+  if(st.type==='blocks'||st.type==='reorder'){const wrongAt=judge(state.ans,core(st).length,(it,k)=>it.i===k&&it.b[2][0]!=='X'&&chOk(it));
     if(wrongAt===null){state.ok=true;done.add(cur);render()}else bad(wrongAt,'lane-ans');return}
   if(st.type==='write'){const n=norm(state.text);if(st.answers.includes(n)){state.ok=true;done.add(cur);render()}
     else{const cnt=n?n.split(' ').length:0;render();const f=$('#fb');f.className='feedback bad';
@@ -433,7 +463,7 @@ function check(){const st=cs(),fb=()=>$('#fb');
 function judge(arr,len,fn){if(arr.length<len&&arr.every((it,k)=>fn(it,k)))return 'short';let w=[];arr.forEach((it,k)=>{if(!fn(it,k))w.push(k)});return w.length?w:null}
 function bad(w,laneId){const arr=laneId==='lane-kans'?state.kans:state.ans;
   if(w!=='short')w.forEach(k=>arr[k].wrong=true);render();const f=$('#fb');f.className='feedback bad';
-  f.textContent=w==='short'?'블록을 모두 놓아야 해요.':'빨간 테두리 블록의 위치를 다시 생각해 보세요.';
+  f.textContent=w==='short'?'블록을 모두 놓아야 해요.':(w.every(k=>arr[k].i===k&&!chOk(arr[k]))?'빨간 테두리 블록 속 동사 형태를 다시 고르세요.':'빨간 테두리 블록의 위치나 형태를 다시 생각해 보세요.');
   const l=document.getElementById(laneId);if(l){l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad')}}
 
 let mstyle='box';try{mstyle=localStorage.getItem('mstyle')||'box'}catch(e){}if(mstyle==='arrow')mstyle='box';
