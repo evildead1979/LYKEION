@@ -271,16 +271,16 @@ const PAGE={title:'동사 + that절 속 긴 주어',crumb:'SEASON 2 · WEEK 06 �
  hint:'that 뒤에 문장이 하나 더 있습니다. that절 주어를 찾아 꾸밈을 건너뛰고 동사와 짝을 맞추세요.',checkLine:'주어 + 동사 + that + 긴 주어 + 동사, 두 동사 모두 수일치'};
 const STEPS=[
  {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 블록이 섞여 있습니다.',type:'blocks',ko:'{나는} ⟨각 학생이⟩ 꿈을 ⟪가지고 있다고⟫ 믿는다.',kv:'믿는다',showKo:true,src:'LK',
-  blocks:[['I','나는','S'],['believe','믿는다','V'],['that','~라고','O'],['each student ⟦has|have⟧ a dream','각 학생이 꿈을 가지고 있다','O'],['believes','믿는다','X']],
+  blocks:[['I','나는','S'],['⟦believe|believes⟧','믿는다','V'],['that','~라고','O'],['each student ⟦has|have⟧ a dream','각 학생이 꿈을 가지고 있다','O']],
   tip:'that절 주어 <b>each student</b>는 단수 → <b>has</b>. 주절 I → <b>believe</b>.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'that절 주어 뒤 꾸밈을 건너뛰고 동사를 맞추세요.',type:'blocks',ko:'{연구들은} [더 많이 ⟪읽는⟫] ⟨사람들이⟩ 더 잘 ⟪잔다는⟫ 것을 보여 준다.',kv:'보여 준다',showKo:true,src:'LK',
-  blocks:[['Studies','연구들은','S'],['show','보여 준다','V'],['that','~라는 것을','O'],['people','사람들이','O'],['who ⟦read|reads⟧ more','더 많이 읽는','M'],['sleep better','더 잘 잔다','O'],['sleeps better','더 잘 잔다','X']],
+  blocks:[['Studies','연구들은','S'],['show','보여 준다','V'],['that','~라는 것을','O'],['people','사람들이','O'],['who ⟦read|reads⟧ more','더 많이 읽는','M'],['⟦sleep|sleeps⟧ better','더 잘 잔다','O']],
   tip:'that절 주어 <b>people(복수)</b> → 관계절 <b>read</b>, that절 동사 <b>sleep</b>.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{선생님은} ⟨좋은 글쓰기의 비결은⟩ ⟪연습이라고⟫ 말씀하신다.',kv:'말씀하신다',showKo:false,src:'LK',
-  blocks:[['My teacher','선생님은','S'],['says','말씀하신다','V'],['that','~라고','O'],['the key to good writing','좋은 글쓰기의 비결은','O'],['⟦is|are|being|be⟧ practice','연습이다','O'],['say','말한다','X']],
+  blocks:[['My teacher','선생님은','S'],['⟦says|say⟧','말씀하신다','V'],['that','~라고','O'],['the key to good writing','좋은 글쓰기의 비결은','O'],['⟦is|are|being|be⟧ practice','연습이다','O']],
   tip:'that절 주어는 writing이 아니라 <b>the key</b>(단수) → <b>is</b>. to good writing은 꾸밈.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 조동사 + that절 속 최상급 주어)',ko:'{많은 디자이너들은} ⟨조명의 가장 중요한 요소는⟩ ⟪가시성이라고⟫ 주장할 것이다.',kv:'것이다',src:'G3-2026-09-40',
-   blocks:[['Many designers','많은 디자이너들은','S'],['would argue','주장할 것이다','V'],['that','~라고','O'],['the most important element of lighting','조명의 가장 중요한 요소는','O'],['⟦is|are|being|to be⟧ visibility','가시성이다','O'],['would argues','주장할 것이다','X']],
+   blocks:[['Many designers','많은 디자이너들은','S'],['would ⟦argue|argues⟧','주장할 것이다','V'],['that','~라고','O'],['the most important element of lighting','조명의 가장 중요한 요소는','O'],['⟦is|are|being|to be⟧ visibility','가시성이다','O']],
    tip:'that절 주어 <b>the most important element</b>(단수) → <b>is</b>. 조동사 would 뒤는 동사원형 <b>argue</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 동사 + that절',what:'카드를 누르면 영어가 열립니다. that절 속 주어와 동사를 이어 보세요.',type:'gallery',
   tabs:[['all','전체'],['show','연구·결과 show/find that'],['think','think/know/believe that']],
@@ -358,7 +358,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -417,7 +417,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

@@ -271,16 +271,16 @@ const PAGE={title:'분사 꾸밈 주어 + 본동사',crumb:'SEASON 2 · WEEK 05 
  hint:'꾸밈 속 명사에 속지 마세요. 본동사는 맨 앞 주어와 짝입니다. 주어가 직접 하면 V-ing, 당하면 p.p.',checkLine:'주어 + V-ing/p.p. 꾸밈 + 본동사, 본동사는 맨 앞 주어에 수일치'};
 const STEPS=[
  {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요.',type:'blocks',ko:'[빨간 모자를 쓴] {여자아이는} 내 여동생이다.',kv:'여동생이다',showKo:true,src:'LK',
-  blocks:[['The girl','여자아이는','S'],['⟦wearing|worn⟧ a red cap','빨간 모자를 쓴','M'],['is','~이다','V'],['my sister','내 여동생','C'],['are','~이다','X']],
+  blocks:[['The girl','여자아이는','S'],['⟦wearing|worn⟧ a red cap','빨간 모자를 쓴','M'],['⟦is|are⟧','~이다','V'],['my sister','내 여동생','C']],
   tip:'여자아이가 직접 모자를 <b>쓰고 있으니</b> → <b>wearing</b>. 본동사는 주어 the girl(단수)에 맞춰 <b>is</b>.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'꾸밈 블록 속 동사를 고르고, 본동사는 맨 앞 주어에 맞추세요.',type:'blocks',ko:'[이런 종류의 척도를 사용하는] {기업들은} 현실을 부정하고 있다.',kv:'있다',showKo:true,src:'G3-2021-07-24',
-  blocks:[['Companies','기업들은','S'],['⟦using|used⟧ this type of measure','이런 종류의 척도를 사용하는','M'],['are','~이다','V'],['in denial','현실을 부정하는 상태인','A'],['is','~이다','X']],
+  blocks:[['Companies','기업들은','S'],['⟦using|used⟧ this type of measure','이런 종류의 척도를 사용하는','M'],['⟦are|is⟧','~이다','V'],['in denial','현실을 부정하는 상태인','A']],
   tip:'기업이 직접 <b>사용하니</b> → <b>using</b>. 꾸밈 속 measure(단수)가 아니라 주어 companies(복수)에 맞춰 <b>are</b>.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다.',type:'blocks',ko:'[먹잇감을 사냥하는] {사자는} 열린 시스템의 한 예이다.',kv:'예이다',showKo:false,src:'G3-2023-07-33',
-  blocks:[['A lion','사자는','S'],['⟦hunting|hunted|hunts|hunt⟧ her prey','먹잇감을 사냥하는','M'],['is','~이다','V'],['an example of an open system','열린 시스템의 한 예','C'],['are','~이다','X']],
+  blocks:[['A lion','사자는','S'],['⟦hunting|hunted|hunts|hunt⟧ her prey','먹잇감을 사냥하는','M'],['⟦is|are⟧','~이다','V'],['an example of an open system','열린 시스템의 한 예','C']],
   tip:'사자가 직접 <b>사냥하니</b> → <b>hunting</b>. hunts를 고르면 동사가 두 개가 됩니다. 본동사는 하나, <b>is</b>.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 목적격 관계사 생략 + ~ 중 많은)',ko:'{[⟨내가⟩ ⟪아는⟫ 미디어 업계의] 지도자들 중 많은 이가} 지적이고, 유능하며, 정직하다.',kv:'정직하다',src:'G2-2020-03-22',
-   blocks:[['Many','많은 이가','S'],['of the leaders','지도자들 중','M'],['I ⟦know|known|knowing|knows⟧ in the media industry','내가 아는 미디어 업계의','M'],['are','~이다','V'],['intelligent, capable, and honest','지적이고, 유능하며, 정직한','C'],['is','~이다','X']],
+   blocks:[['Many','많은 이가','S'],['of the leaders','지도자들 중','M'],['I ⟦know|known|knowing|knows⟧ in the media industry','내가 아는 미디어 업계의','M'],['⟦are|is⟧','~이다','V'],['intelligent, capable, and honest','지적이고, 유능하며, 정직한','C']],
    tip:'leaders 뒤에 <b>whom/that</b>이 생략된 관계절 <b>I know</b>. 본동사는 Many(복수)에 맞춰 <b>are</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 분사 꾸밈 주어 + 본동사',what:'카드를 누르면 영어가 열립니다. 꾸밈 상자를 건너뛰고 주어와 본동사를 이어 보세요.',type:'gallery',
   tabs:[['all','전체'],['ing','V-ing 꾸밈'],['pp','p.p. 꾸밈']],
@@ -358,7 +358,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -417,7 +417,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

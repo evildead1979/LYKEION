@@ -274,13 +274,13 @@ const STEPS=[
   blocks:[['I','나는','S'],['found','알았다','V'],['it','(가목적어)','O'],['hard','어려운','C'],['⟦to wake|waking⟧ up early','일찍 일어나는 것','T'],['that','그것을','XO']],
   tip:'<b>find it 형 to V</b>: it 자리에 진짜 목적어 to wake up early가 뒤로 갔습니다.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'목적어가 수리되는 쪽인지 보고 동사 모양을 고르세요.',type:'blocks',ko:'{나는} [학교 근처의] 가게에서 자전거를 수리받았다.',kv:'수리받았다',showKo:true,src:'LK',
-  blocks:[['I','나는','S'],['had','~하게 했다','V'],['my bike','자전거를','O'],['⟦fixed|fix⟧','수리된','C'],['at the shop','가게에서','A'],['near school','학교 근처의','M'],['has','~하게 하다','X']],
+  blocks:[['I','나는','S'],['⟦had|has⟧','~하게 했다','V'],['my bike','자전거를','O'],['⟦fixed|fix⟧','수리된','C'],['at the shop','가게에서','A'],['near school','학교 근처의','M']],
   tip:'자전거는 수리<b>되는</b> 것 → <b>have + 목적어 + p.p.</b> = had my bike <b>fixed</b>.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{학생들은} [⟨선생님이⟩ ⟪준⟫] 문제들을 푸는 것이 쉽다는 것을 알았다.',kv:'알았다',showKo:false,src:'LK',
   blocks:[['The students','학생들은','S'],['found','알았다','V'],['it','(가목적어)','O'],['easy','쉬운','C'],['⟦to solve|solving|solve|solved⟧ the problems','문제들을 푸는 것','T'],['the teacher gave','선생님이 준','M'],['this','이것을','XO']],
   tip:'found <b>it</b> easy <b>to solve</b> ~. the problems 뒤에 that이 생략된 관계절 the teacher gave.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: have O(꾸밈) p.p.)',ko:'{우리는} 지난주에 [우리 교실의]⦅2⦆ 오래된 창문들을 교체했다.',kv:'교체했다',src:'LK',
-   blocks:[['We','우리는','S'],['had','~하게 했다','V'],['the old windows','오래된 창문들을','O'],['in our classroom','우리 교실의','M'],['⟦replaced|replace|replacing|to replace⟧ last week','지난주에 교체된','C'],['have','~하게 하다','X']],
+   blocks:[['We','우리는','S'],['⟦had|have⟧','~하게 했다','V'],['the old windows','오래된 창문들을','O'],['in our classroom','우리 교실의','M'],['⟦replaced|replace|replacing|to replace⟧ last week','지난주에 교체된','C']],
    tip:'목적어 the old windows (in our classroom)가 교체<b>되는</b> 것 → <b>replaced</b>. 꾸밈이 끼어도 have + O + p.p.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 가목적어 it · have O p.p.',what:'카드를 누르면 영어가 열립니다. it 뒤 to V, 목적어 뒤 p.p.를 찾아보세요.',type:'gallery',
   tabs:[['all','전체'],['it','find/make it 형 to V'],['have','have + O + p.p.']],
@@ -358,7 +358,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -417,7 +417,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

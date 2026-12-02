@@ -271,16 +271,16 @@ const PAGE={title:'수동태',crumb:'SEASON 1 · WEEK 01 · 1-3',head:'주어가
  hint:'주어가 하는 일인지 당하는 일인지, 그리고 be동사 수일치를 다시 보세요.',checkLine:'주어가 당하면 be + p.p.'};
 const STEPS=[
  {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 동사 블록이 섞여 있습니다.',type:'blocks',ko:'{그 집단들은} 약 일주일 동안 떨어진 채로 지내게 되었다.',kv:'지내게 되었다',showKo:true,src:'G1-2019-03-41',
-  blocks:[['The groups','그 집단들은','S'],['were kept','유지되었다','V'],['apart','떨어진 채로','C'],['for about a week','약 일주일 동안','A'],['kept','유지했다','X'],['was kept','유지되었다','X']],
+  blocks:[['The groups','그 집단들은','S'],['⟦were kept|kept|was kept⟧','유지되었다','V'],['apart','떨어진 채로','C'],['for about a week','약 일주일 동안','A']],
   tip:'집단은 누군가에 의해 떨어진 채로 <b>유지된</b> 것 → <b>be + p.p.</b> 주어가 복수라 <b>were</b> kept.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'by 뒤 행위자와 꾸밈 상자까지 놓으세요.',type:'blocks',ko:'{최초의 수중 사진들은} [윌리엄 톰슨이라는] 영국인에 의해 찍혔다.',kv:'찍혔다',showKo:true,src:'G1-2018-03-29',
-  blocks:[['The first underwater photographs','최초의 수중 사진들은','S'],['were taken','찍혔다','V'],['by an Englishman','영국인에 의해','B'],['named William Thompson','윌리엄 톰슨이라는','M'],['took','찍었다','X'],['was taken','찍혔다','X']],
+  blocks:[['The first underwater photographs','최초의 수중 사진들은','S'],['⟦were taken|took|was taken⟧','찍혔다','V'],['by an Englishman','영국인에 의해','B'],['named William Thompson','윌리엄 톰슨이라는','M']],
   tip:'사진은 <b>찍힌</b> 것 → were <b>taken</b>. 누가 했는지는 <b>by + 행위자</b>, 그 뒤 꾸밈 상자는 1-1·3-1과 같은 원리.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{전기 신호는} 특별한 전기 기관에서 만들어진다.',kv:'만들어진다',showKo:false,src:'G2-2023-03-38',
-  blocks:[['The electric signals','전기 신호는','S'],['are produced','만들어진다','V'],['in special electric organs','특별한 전기 기관에서','A'],['produce','만든다','X'],['is produced','만들어진다','X']],
+  blocks:[['The electric signals','전기 신호는','S'],['⟦are produced|produce|is produced⟧','만들어진다','V'],['in special electric organs','특별한 전기 기관에서','A']],
   tip:'신호는 <b>만들어지는</b> 것 → are <b>produced</b>. signals가 복수라 <b>are</b>.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 현재완료 수동)',ko:'{이 개념은} 적어도 아리스토텔레스 시대까지 거슬러 올라가며 논의되어 왔다.',kv:'논의되어 왔다',src:'G1-2019-06-21',
-   blocks:[['This concept','이 개념은','S'],['has been discussed','논의되어 왔다','V'],['at least as far back as Aristotle','적어도 아리스토텔레스 시대까지 거슬러 올라가며','A'],['have been discussed','논의되어 왔다','X'],['has discussed','논의해 왔다','X']],
+   blocks:[['This concept','이 개념은','S'],['⟦has been|have been|has⟧ discussed','논의되어 왔다','V'],['at least as far back as Aristotle','적어도 아리스토텔레스 시대까지 거슬러 올라가며','A']],
    tip:'"~되어 왔다" = <b>have/has been p.p.</b> 개념은 논의<b>된</b> 것이고, 단수라 <b>has</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 주어가 당하는 문장',what:'카드를 누르면 영어가 열립니다. 동사 자리의 be + p.p.를 보세요.',type:'gallery',
   tabs:[['all','전체'],['be','be p.p.'],['by','by + 행위자'],['modal','조동사 + be p.p.']],
@@ -356,7 +356,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -415,7 +415,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

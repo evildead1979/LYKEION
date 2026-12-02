@@ -274,13 +274,13 @@ const STEPS=[
   blocks:[['What you are learning now','네가 지금 배우고 있는 것은','S'],['⟦is|are⟧','~이다','V'],['speed','속도','C'],['That','그것은','XS']],
   tip:'What절은 통째로 주어 하나 → <b>is</b>. 안의 are learning은 you와 짝.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'what과 that 중 맞는 것을 고르고, 본동사를 놓으세요.',type:'blocks',ko:'{⟪필요한⟫ 것은} 아이들과의 적극적인 관계 맺기이다.',kv:'맺기이다',showKo:true,src:'G1-2017-11-20',
-  blocks:[['⟦What|That⟧ is needed','필요한 것은','S'],['is','~이다','V'],['active engagement','적극적인 관계 맺기','C'],['with children','아이들과의','M'],['are','~이다','X']],
+  blocks:[['⟦What|That⟧ is needed','필요한 것은','S'],['⟦is|are⟧','~이다','V'],['active engagement','적극적인 관계 맺기','C'],['with children','아이들과의','M']],
   tip:'“~한 것”은 <b>What</b>. what은 필요로 <b>되는</b> 것 → <b>is needed</b>. 본동사도 단수 <b>is</b>.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{⟨우리가⟩ 교육에서 ⟪필요로 하는⟫ 것은} 측정, 책무성, 또는 기준이 아니다.',kv:'아니다',showKo:false,src:'G2-2018-09-21',
   blocks:[['What we need in education','우리가 교육에서 필요로 하는 것은','S'],['⟦is not|are not|were not|being not⟧','~이 아니다','V'],['measurement, accountability, or standards','측정, 책무성, 또는 기준','C']],
   tip:'뒤에 명사가 셋 나와도 주어는 What절 하나 → <b>is not</b>.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: What + make O C + where절 수동)',ko:'{이 체계를 특이하게 ⟪만드는⟫ 것은} ⟨그 뉴런들 중 다수가⟩ ⟪위치한⟫ 곳이다.',kv:'곳이다',src:'G2-2026-10-23',
-   blocks:[['What makes this system unusual','이 체계를 특이하게 만드는 것은','S'],['is','~이다','V'],['where many of those neurons ⟦are located|is located|locate|are locating⟧','그 뉴런들 중 다수가 위치한 곳','C'],['are','~이다','X']],
+   blocks:[['What makes this system unusual','이 체계를 특이하게 만드는 것은','S'],['⟦is|are⟧','~이다','V'],['where many of those neurons ⟦are located|is located|locate|are locating⟧','그 뉴런들 중 다수가 위치한 곳','C']],
    tip:'What절 주어 → <b>is</b>. where절 주어 many of those neurons(복수) + 위치<b>된</b> → <b>are located</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · What 주어',what:'카드를 누르면 영어가 열립니다. What절 끝과 본동사를 찾아보세요.',type:'gallery',
   tabs:[['all','전체'],['need','What + 주어 + 동사 ~ is'],['pass','What is p.p. / What + 동사 ~ is']],
@@ -358,7 +358,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -417,7 +417,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

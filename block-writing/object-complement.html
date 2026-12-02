@@ -271,16 +271,16 @@ const PAGE={title:'5형식·사역 + 관계절·what',crumb:'SEASON 2 · WEEK 06
  hint:'목적어 뒤 꾸밈이 길어도 동사 모양은 앞 동사가 정합니다. want·ask·tell은 to V, make·let·have는 동사원형.',checkLine:'동사 + 목적어(+꾸밈) + to V/동사원형, 진짜 동사는 하나'};
 const STEPS=[
  {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 블록이 섞여 있습니다.',type:'blocks',ko:'{나는} [내 주변의] 사람들이 행복하기를 원한다.',kv:'원한다',showKo:true,src:'LK',
-  blocks:[['I','나는','S'],['want','원한다','V'],['the people','사람들이','O'],['around me','내 주변의','M'],['⟦to be|being⟧ happy','행복하기를','C'],['wants','원한다','X']],
+  blocks:[['I','나는','S'],['⟦want|wants⟧','원한다','V'],['the people','사람들이','O'],['around me','내 주변의','M'],['⟦to be|being⟧ happy','행복하기를','C']],
   tip:'<b>want + 목적어 + to V</b>. 목적어 the people 뒤 꾸밈 around me는 그대로 붙여 두세요.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'목적어 뒤 관계절을 붙인 다음, 동사 모양을 고르세요.',type:'blocks',ko:'{선생님은} [다 ⟪끝낸⟫] 학생들이 일찍 떠나게 해 주셨다.',kv:'주셨다',showKo:true,src:'LK',
-  blocks:[['The teacher','선생님은','S'],['let','~하게 해 주셨다','V'],['the students','학생들이','O'],['who finished','다 끝낸','M'],['⟦leave|to leave⟧ early','일찍 떠나게','C'],['letting','~하게 해 주는','X']],
+  blocks:[['The teacher','선생님은','S'],['⟦let|letting⟧','~하게 해 주셨다','V'],['the students','학생들이','O'],['who finished','다 끝낸','M'],['⟦leave|to leave⟧ early','일찍 떠나게','C']],
   tip:'사역동사 <b>let + 목적어 + 동사원형</b> → <b>leave</b>. let의 과거형도 let.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{부모님은} 나에게 ⟨내가⟩ ⟪좋아하는⟫ 일을 하라고 격려해 주셨다.',kv:'주셨다',showKo:false,src:'LK',
-  blocks:[['My parents','부모님은','S'],['encouraged','격려해 주셨다','V'],['me','나에게','O'],['⟦to do|doing|do|done⟧','~하라고','C'],['what I love','내가 좋아하는 일을','O'],['encouraging','격려하는','X']],
+  blocks:[['My parents','부모님은','S'],['⟦encouraged|encouraging⟧','격려해 주셨다','V'],['me','나에게','O'],['⟦to do|doing|do|done⟧','~하라고','C'],['what I love','내가 좋아하는 일을','O']],
   tip:'<b>encourage + 목적어 + to V</b> → <b>to do</b>. 그 뒤 what I love가 do의 목적어.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 사역 + 관계절 목적어)',ko:'{매니저는} [늦게 ⟪도착한⟫] 직원들을 퇴근 후에 남게 했다.',kv:'했다',src:'LK',
-   blocks:[['The manager','매니저는','S'],['made','~하게 했다','V'],['the workers','직원들을','O'],['who arrived late','늦게 도착한','M'],['⟦stay|to stay|staying|stayed⟧ after work','퇴근 후에 남게','C'],['making','~하게 하는','X']],
+   blocks:[['The manager','매니저는','S'],['⟦made|making⟧','~하게 했다','V'],['the workers','직원들을','O'],['who arrived late','늦게 도착한','M'],['⟦stay|to stay|staying|stayed⟧ after work','퇴근 후에 남게','C']],
    tip:'목적어 뒤 관계절 arrived가 있어도 사역 <b>made + 목적어 + 동사원형</b> → <b>stay</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 5형식·사역 + 꾸밈',what:'카드를 누르면 영어가 열립니다. 목적어 꾸밈 뒤 동사 모양을 보세요.',type:'gallery',
   tabs:[['all','전체'],['tov','O + to V'],['bare','사역·help + O + 동사원형']],
@@ -358,7 +358,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -417,7 +417,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

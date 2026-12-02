@@ -274,10 +274,10 @@ const STEPS=[
   blocks:[['The letter','그 편지는','S'],['⟦written|writing⟧ in English','영어로 쓰인','M'],['was','~였다','V'],['hard to read','읽기 어려운','C']],
   tip:'<b>written in English</b>가 명사 <b>The letter</b> 바로 뒤에 붙어서 꾸밉니다. 한국어는 꾸미는 말이 앞, 영어는 뒤.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'블록이 늘었습니다. 뜻을 보며 영어 어순으로 놓으세요.',type:'blocks',src:'LK',ko:'[100년 전에 강 위에 지어진] {그 오래된 다리는} 여전히 튼튼하다.',kv:'튼튼하다',showKo:true,
-  blocks:[['The old bridge','그 오래된 다리는','S'],['⟦built|building⟧','지어진','M'],['over the river','강 위에','M'],['100 years ago','100년 전에','M'],['is','~이다','V'],['still strong','여전히 튼튼한','C'],['are','~이다','X']],
+  blocks:[['The old bridge','그 오래된 다리는','S'],['⟦built|building⟧','지어진','M'],['over the river','강 위에','M'],['100 years ago','100년 전에','M'],['⟦is|are⟧','~이다','V'],['still strong','여전히 튼튼한','C']],
   tip:'한국어는 <b>언제 → 어디에 → 지어진 → 다리</b>, 영어는 거꾸로 <b>다리 → 지어진 → 어디에 → 언제</b>. 다리는 <b>지어진</b>(수동) 것이라 p.p.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'이번엔 블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',src:'LK',ko:'[어제 아빠가 공원에서 찍은] {사진들은} 아름답다.',kv:'아름답다',showKo:false,
-  blocks:[['The pictures','사진들은','S'],['⟦taken|taking|took|takes⟧','찍힌','M'],['in the park','공원에서','M'],['by my father','아빠에 의해','M'],['yesterday','어제','M'],['are','~이다','V'],['beautiful','아름다운','C'],['is','~이다','X']],
+  blocks:[['The pictures','사진들은','S'],['⟦taken|taking|took|takes⟧','찍힌','M'],['in the park','공원에서','M'],['by my father','아빠에 의해','M'],['yesterday','어제','M'],['⟦are|is⟧','~이다','V'],['beautiful','아름다운','C']],
   tip:'"아빠가 찍은"이지만 사진 입장에서는 <b>찍힌</b> 것 → taken by my father. 명사 뒤에 <b>어떤 → 어디서 → 누구에 의해 → 언제</b> 순으로 붙습니다.'},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 분사가 명사를 꾸미는 여러 모습',what:'카드를 누르면 영어가 열립니다. 상자 위치를 계속 보세요.',type:'gallery',
   tabs:[['all','전체'],['ing','-ing (능동)'],['pp','p.p. (수동)'],['pair','짝 비교']],
@@ -350,7 +350,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -409,7 +409,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

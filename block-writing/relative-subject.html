@@ -277,10 +277,10 @@ const STEPS=[
   blocks:[['Glutamate','글루타메이트는','S'],['is','~이다','V'],['a brain chemical','뇌 화학 물질','C'],['⟦that is|what is⟧ necessary in learning','학습에 꼭 필요한','M']],
   tip:'that 뒤에 <b>동사(is)</b>가 꼭 있어야 합니다. 앞에 명사가 있으면 what ✗.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'[연료가 충분히 ⟪공급된⟫] {뇌는} 더 잘 집중하고 문제를 더 빨리 푼다.',kv:'집중하고',showKo:false,src:'G1-2015-03-20',
-  blocks:[['A brain','뇌는','S'],['that ⟦is|are|being|be⟧ fully fueled','연료가 충분히 공급된','M'],['concentrates better','더 잘 집중하고','V'],['and solves problems faster','문제를 더 빨리 푼다','V'],['concentrate better','더 잘 집중하다','X']],
+  blocks:[['A brain','뇌는','S'],['that ⟦is|are|being|be⟧ fully fueled','연료가 충분히 공급된','M'],['⟦concentrates|concentrate⟧ better','더 잘 집중하고','V'],['and solves problems faster','문제를 더 빨리 푼다','V']],
   tip:'꾸밈 상자(that is fully fueled)를 건너뛰고 주어 <b>a brain</b>(단수)에 맞춰 <b>concentrates</b>. 1-1과 같은 원리.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 이중 수일치)',ko:'[개인적 고난을 ⟪겪은⟫] {많은 부모들은} 자녀를 위해 더 나은 삶을 바란다.',kv:'바란다',src:'G2-2017-09-23',
-   blocks:[['Many parents','많은 부모들은','S'],['who ⟦have|has|having|is⟧ experienced personal hardship','개인적 고난을 겪은','M'],['desire','바란다','V'],['a better life','더 나은 삶을','O'],['for their children','자녀를 위해','A'],['desires','바란다','X']],
+   blocks:[['Many parents','많은 부모들은','S'],['who ⟦have|has|having|is⟧ experienced personal hardship','개인적 고난을 겪은','M'],['⟦desire|desires⟧','바란다','V'],['a better life','더 나은 삶을','O'],['for their children','자녀를 위해','A']],
    tip:'수일치 두 번: 관계절 동사는 <b>선행사(parents)</b>에 맞춰 <b>have</b>, 본동사도 주어 parents에 맞춰 <b>desire</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 명사 + 관계대명사 + 동사',what:'카드를 누르면 영어가 열립니다. 꾸밈 상자 첫머리 관계대명사와 바로 뒤 동사를 보세요.',type:'gallery',
   tabs:[['all','전체'],['who','who (사람)'],['which','which (사물)'],['that','that (둘 다)']],
@@ -354,7 +354,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -413,7 +413,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

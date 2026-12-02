@@ -271,16 +271,16 @@ const PAGE={title:'꾸밈 + 수동태',crumb:'SEASON 2 · WEEK 05 · 5-2',head:'
  hint:'명사가 직접 하는 일인지, 당하는 일인지 먼저 정하세요. 당하면 p.p., 본동사 자리면 be + p.p.',checkLine:'명사 + (that be) p.p. 꾸밈 + be p.p. 본동사, be는 주어 수에 맞춤'};
 const STEPS=[
  {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 블록이 섞여 있습니다.',type:'blocks',ko:'[그녀가 쓴] {책들은} 전 세계에서 읽힌다.',kv:'읽힌다',showKo:true,src:'LK',
-  blocks:[['The books','책들은','S'],['⟦written|writing⟧ by her','그녀가 쓴','M'],['are read','읽힌다','V'],['worldwide','전 세계에서','A'],['is read','읽힌다','X']],
+  blocks:[['The books','책들은','S'],['⟦written|writing⟧ by her','그녀가 쓴','M'],['⟦are|is⟧ read','읽힌다','V'],['worldwide','전 세계에서','A']],
   tip:'책은 <b>쓰이는</b> 것 → 꾸밈은 <b>written</b>. 책은 <b>읽히는</b> 것 → 본동사는 <b>are read</b>(books 복수).'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'꾸밈의 p.p.와 본동사의 be + p.p.를 따로 확인하며 놓으세요.',type:'blocks',ko:'[트랙 경주에 쓰이는] {자전거들은} 브레이크 없이 만들어진다.',kv:'만들어진다',showKo:true,src:'G1-2014-03-21',
-  blocks:[['The bicycles','자전거들은','S'],['⟦used|using⟧ for track racing','트랙 경주에 쓰이는','M'],['are built','만들어진다','V'],['without brakes','브레이크 없이','A'],['are building','만들고 있다','X']],
+  blocks:[['The bicycles','자전거들은','S'],['⟦used|using⟧ for track racing','트랙 경주에 쓰이는','M'],['are ⟦built|building⟧','만들어진다','V'],['without brakes','브레이크 없이','A']],
   tip:'자전거는 <b>쓰이고(used)</b>, <b>만들어집니다(are built)</b>. 꾸밈은 p.p. 하나, 본동사는 be + p.p.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'[다른 대회에 ⟪제출된 적이 있는⟫] {영화는} 허용되지 않는다.',kv:'않는다',showKo:false,src:'G2-2025-10-27',
-  blocks:[['Films','영화는','S'],['that ⟦have been submitted|have submitted|has been submitted|has submitted⟧ in other contests','다른 대회에 제출된 적이 있는','M'],['are not allowed','허용되지 않는다','V'],['do not allow','허용하지 않는다','X']],
+  blocks:[['Films','영화는','S'],['that ⟦have been submitted|have submitted|has been submitted|has submitted⟧ in other contests','다른 대회에 제출된 적이 있는','M'],['⟦are not allowed|do not allow⟧','허용되지 않는다','V']],
   tip:'관계절 속 수동 <b>have been submitted</b>(films 복수 → have), 본동사도 수동 <b>are not allowed</b>.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 긴 관계절 + 수동 두 번)',ko:'[이러한 조건의 결과로 ⟪만들어지는⟫] {세포들은} 촘촘하게 배열된다.',kv:'배열된다',src:'G3-2010-11-37',
-   blocks:[['Cells','세포들은','S'],['that ⟦are produced|is produced|produce|produces⟧ as a result of these conditions','이러한 조건의 결과로 만들어지는','M'],['are densely arranged','촘촘하게 배열된다','V'],['densely arrange','촘촘하게 배열한다','X']],
+   blocks:[['Cells','세포들은','S'],['that ⟦are produced|is produced|produce|produces⟧ as a result of these conditions','이러한 조건의 결과로 만들어지는','M'],['⟦are densely arranged|densely arrange⟧','촘촘하게 배열된다','V']],
    tip:'that 뒤 be는 선행사 <b>cells(복수)</b>에 맞춰 <b>are</b> produced, 본동사도 <b>are</b> arranged.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 꾸밈 수동 + 본동사',what:'카드를 누르면 영어가 열립니다. 꾸밈 상자 속 p.p.와 본동사 형태를 보세요.',type:'gallery',
   tabs:[['all','전체'],['rel','that/which + be p.p.'],['pp','p.p. 꾸밈']],
@@ -357,7 +357,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -416,7 +416,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

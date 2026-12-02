@@ -277,10 +277,10 @@ const STEPS=[
   blocks:[['Early native Americans','초기 아메리카 원주민들은','S'],['had to make','만들어야 했다','V'],['everything','모든 것을','O'],['⟦they needed|what they needed⟧','자신들이 필요로 하는','M']],
   tip:'everything 뒤 <b>(that)</b> they needed. 앞에 명사가 있으니 what ✗(what은 선행사를 품은 관계사, 4-2에서).'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'[건강에 대한] {우리의 커져 가는 관심은} [⟨우리가⟩ ⟪먹는⟫] 방식에 영향을 미쳐 왔다.',kv:'미쳐 왔다',showKo:false,src:'G2-2013-09-37',
-  blocks:[['Our growing concern','우리의 커져 가는 관심은','S'],['with health','건강에 대한','M'],['has affected','영향을 미쳐 왔다','V'],['the way','방식에','O'],['we eat','우리가 먹는','M'],['have affected','영향을 미쳐 왔다','X'],['the way how','방식에','XO']],
+  blocks:[['Our growing concern','우리의 커져 가는 관심은','S'],['with health','건강에 대한','M'],['⟦has|have⟧ affected','영향을 미쳐 왔다','V'],['the way','방식에','O'],['we eat','우리가 먹는','M'],['the way how','방식에','XO']],
   tip:'concern(단수) → <b>has</b> affected. "~하는 방식" = <b>the way + 주어 + 동사</b>(the way how ✗).',
   adv:{tag:'3칸 · 뜻 빼기 (실전반 심화: 관계절 + 본동사)',ko:'[이야기 한 편을 출판해서 ⟨그가⟩ ⟪받은⟫] {칭찬은} 그의 인생 전체를 바꾸었다.',kv:'바꾸었다',src:'G1-2017-06-35',
-   blocks:[['The praise','칭찬은','S'],['that he ⟦received|received it|receiving|was received⟧ from getting one story in print','이야기 한 편을 출판해서 그가 받은','M'],['changed','바꾸었다','V'],['his whole life','그의 인생 전체를','O'],['was changed','바뀌었다','X']],
+   blocks:[['The praise','칭찬은','S'],['that he ⟦received|received it|receiving|was received⟧ from getting one story in print','이야기 한 편을 출판해서 그가 받은','M'],['⟦changed|was changed⟧','바꾸었다','V'],['his whole life','그의 인생 전체를','O']],
    tip:'received의 목적어는 앞의 praise → it ✗. 긴 꾸밈 상자 뒤 본동사 <b>changed</b>(칭찬이 바꾼 것, 능동).'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 명사 + (that) + 주어 + 동사',what:'카드를 누르면 영어가 열립니다. 명사 뒤 [주어 + 동사] 꾸밈 상자를 보세요.',type:'gallery',
   tabs:[['all','전체'],['omit','생략 찾기'],['that','that · which 있음']],
@@ -354,7 +354,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -413,7 +413,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

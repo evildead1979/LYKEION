@@ -277,10 +277,10 @@ const STEPS=[
   blocks:[['Some scientists','일부 과학자들은','S'],['believe','믿는다','V'],['that','~라고','O'],['certain animals use a type of language','특정 동물들이 일종의 언어를 사용한다','O'],['certain animals uses a type of language','특정 동물들이 일종의 언어를 사용한다','XO'],['what','~것을','XO']],
   tip:'that절도 하나의 문장 → 그 안의 주어 animals(복수)에 맞춰 <b>use</b>.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{좋은 소식은} ⟨도시가⟩ 놀라울 만큼 ⟪회복력이 강하다는⟫ 것이다.',kv:'것이다',showKo:false,src:'G1-2021-06-35',
-  blocks:[['The good news','좋은 소식은','S'],['is','~이다','V'],['that','~라는 것','C'],['cities are incredibly resilient','도시가 놀라울 만큼 회복력이 강하다','C'],['are','~이다','X'],['what','~것','XC']],
+  blocks:[['The good news','좋은 소식은','S'],['⟦is|are⟧','~이다','V'],['that','~라는 것','C'],['cities are incredibly resilient','도시가 놀라울 만큼 회복력이 강하다','C'],['what','~것','XC']],
   tip:'news는 <b>단수</b> → is. "~은 …라는 것이다" = <b>주어 + is + that절</b>(보어).',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 명사 + 동격 that)',ko:'[군중의] {지혜는} 부분적으로 [⟨모든 판단이⟩ ⟪독립적이라는⟫] 사실에 의존한다.',kv:'의존한다',src:'G2-2016-06-40',
-   blocks:[['The wisdom','지혜는','S'],['of a crowd','군중의','M'],['partly relies on','부분적으로 의존한다','V'],['the fact','사실에','O'],['⟦that|which|what|where⟧ all judgments are independent','모든 판단이 독립적이라는','M'],['partly rely on','부분적으로 의존한다','X']],
+   blocks:[['The wisdom','지혜는','S'],['of a crowd','군중의','M'],['partly ⟦relies|rely⟧ on','부분적으로 의존한다','V'],['the fact','사실에','O'],['⟦that|which|what|where⟧ all judgments are independent','모든 판단이 독립적이라는','M']],
    tip:'the fact <b>that</b> + 완전한 문장 = "~라는 사실"(동격). 뒤 문장이 완전하니 which ✗. 주어 wisdom 단수 → <b>relies</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · ~라는 것',what:'카드를 누르면 영어가 열립니다. that 뒤 문장이 완전한지 보세요.',type:'gallery',
   tabs:[['all','전체'],['O','목적어 that절'],['C','보어 that절']],
@@ -354,7 +354,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -413,7 +413,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

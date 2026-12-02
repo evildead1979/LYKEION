@@ -274,13 +274,13 @@ const STEPS=[
   blocks:[['It','(가주어)','S'],['⟦is said|says⟧','~라고 한다','V'],['that','~라고','T'],['laughter is the best medicine','웃음은 최고의 약이다','T'],['This','이것은','XS']],
   tip:'“~라고 한다(말해진다)” → <b>It is said that</b>. It이 말하는 게 아니므로 says가 아니라 수동 <b>is said</b>.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'that절 안의 동사를 고를 때 진짜 주어가 무엇인지 보세요.',type:'blocks',ko:'{⟨학생들의 절반이⟩ 아침을 ⟪거른다고⟫} 보도된다.',kv:'보도된다',showKo:true,src:'LK',
-  blocks:[['It','(가주어)','S'],['is reported','보도된다','V'],['that','~라고','T'],['half of the students ⟦skip|skips⟧ breakfast','학생들의 절반이 아침을 거른다','T'],['reports','보도한다','X']],
+  blocks:[['It','(가주어)','S'],['⟦is reported|reports⟧','보도된다','V'],['that','~라고','T'],['half of the students ⟦skip|skips⟧ breakfast','학생들의 절반이 아침을 거른다','T']],
   tip:'<b>half of + 명사</b>는 of 뒤 명사에 맞춥니다. students(복수) → <b>skip</b>.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다.',type:'blocks',ko:'{[자주 ⟪웃는⟫] ⟨사람들이⟩ 더 오래 ⟪산다고⟫} 여겨진다.',kv:'여겨진다',showKo:false,src:'LK',
-  blocks:[['It','(가주어)','S'],['is believed','여겨진다','V'],['that','~라고','T'],['people','사람들이','T'],['who ⟦laugh|laughs|laughing|laughed⟧ often','자주 웃는','M'],['live longer','더 오래 산다','T'],['lives longer','더 오래 산다','X']],
+  blocks:[['It','(가주어)','S'],['is believed','여겨진다','V'],['that','~라고','T'],['people','사람들이','T'],['who ⟦laugh|laughs|laughing|laughed⟧ often','자주 웃는','M'],['⟦live|lives⟧ longer','더 오래 산다','T']],
   tip:'that절 주어 <b>people(복수)</b> → 관계절 <b>laugh</b>, that절 동사 <b>live</b>. 동사 세 개(is believed · laugh · live), 짝은 각각.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: that절 속 긴 주어 + 조동사 수동)',ko:'{⟨태양의 밝기는⟩ 이론적으로 ⟪예측될 수 있다고⟫} 여겨진다.',kv:'여겨진다',src:'G3-2014-06-36',
-   blocks:[['It','(가주어)','S'],['is believed','여겨진다','V'],['that','~라고','T'],['the brightness of the Sun','태양의 밝기는','T'],['⟦can be predicted|can predict|is predicting|predicted⟧ theoretically','이론적으로 예측될 수 있다','T'],['believes','믿는다','X']],
+   blocks:[['It','(가주어)','S'],['⟦is believed|believes⟧','여겨진다','V'],['that','~라고','T'],['the brightness of the Sun','태양의 밝기는','T'],['⟦can be predicted|can predict|is predicting|predicted⟧ theoretically','이론적으로 예측될 수 있다','T']],
    tip:'밝기는 예측<b>되는</b> 것 → 조동사 + 수동 <b>can be predicted</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · It is p.p. / 형 that',what:'카드를 누르면 영어가 열립니다. It 뒤 동사와 that절 속 주어·동사를 따로 보세요.',type:'gallery',
   tabs:[['all','전체'],['said','It is p.p. that'],['adj','It is 형 that']],
@@ -358,7 +358,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -417,7 +417,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';

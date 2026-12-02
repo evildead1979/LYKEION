@@ -271,16 +271,16 @@ const PAGE={title:'간접의문문 + 수동·꾸밈',crumb:'SEASON 2 · WEEK 07 
  hint:'문장 속 의문문은 물음표 순서가 아닙니다. 의문사 + 주어 + 동사. 주어가 당하면 be p.p.',checkLine:'동사 + 의문사 + 주어(+꾸밈) + 동사, 주어·동사 뒤집지 않음'};
 const STEPS=[
  {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 블록이 섞여 있습니다.',type:'blocks',ko:'{나는} ⟨누가⟩ 주장으로 ⟪뽑혔는지⟫ 궁금하다.',kv:'궁금하다',showKo:true,src:'LK',
-  blocks:[['I','나는','S'],['wonder','궁금하다','V'],['who','누가','O'],['⟦was chosen|chose⟧ as captain','주장으로 뽑혔는지','O'],['wonders','궁금하다','X']],
+  blocks:[['I','나는','S'],['⟦wonder|wonders⟧','궁금하다','V'],['who','누가','O'],['⟦was chosen|chose⟧ as captain','주장으로 뽑혔는지','O']],
   tip:'who가 주어이면서 뽑힌 쪽 → <b>who was chosen</b>. 간접의문문이라도 의문사가 주어면 바로 동사.'},
  {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'의문사 뒤 주어와 동사의 순서를 고르세요.',type:'blocks',ko:'{생물학자와 생리학자들은} ⟨이것이⟩ 왜 ⟪그런지⟫ 아직 모른다.',kv:'모른다',showKo:true,src:'G3-2020-10-33',
-  blocks:[['Biologists and physiologists','생물학자와 생리학자들은','S'],['still don’t know','아직 모른다','V'],['why ⟦this is|is this⟧ so','이것이 왜 그런지','O'],['still doesn’t know','아직 모른다','X']],
+  blocks:[['Biologists and physiologists','생물학자와 생리학자들은','S'],['still ⟦don’t|doesn’t⟧ know','아직 모른다','V'],['why ⟦this is|is this⟧ so','이것이 왜 그런지','O']],
   tip:'문장 속 의문문은 <b>why + 주어 + 동사</b> → why <b>this is</b> so. 주어 A and B(복수) → <b>don’t</b>.'},
  {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{아무도} [작년에 지어진] ⟨다리가⟩ 왜 ⟪폐쇄되었는지⟫ 모른다.',kv:'모른다',showKo:false,src:'LK',
-  blocks:[['Nobody','아무도','S'],['knows','모른다','V'],['why','왜','O'],['the bridge','다리가','O'],['built last year','작년에 지어진','M'],['⟦was closed|was it closed|closed|is closing⟧','폐쇄되었는지','O'],['know','모른다','X']],
+  blocks:[['Nobody','아무도','S'],['⟦knows|know⟧','모른다','V'],['why','왜','O'],['the bridge','다리가','O'],['built last year','작년에 지어진','M'],['⟦was closed|was it closed|closed|is closing⟧','폐쇄되었는지','O']],
   tip:'why + 주어(the bridge built last year) + 동사. 다리는 폐쇄<b>된</b> 것 → <b>was closed</b>. Nobody는 단수 → <b>knows</b>.',
   adv:{tag:'3칸 · 뜻 빼기 (실전반: 조동사 + why절 어순·수일치)',ko:'{이것은} ⟨일부 십 대가⟩ 왜 나쁜 결정을 내릴 가능성이 ⟪더 높은지⟫ 설명해 줄 수도 있다.',kv:'있다',src:'G1-2023-11-36',
-   blocks:[['This','이것은','S'],['may explain','설명해 줄 수도 있다','V'],['why ⟦some teens are|are some teens|some teens is|some teen are⟧ more likely','일부 십 대가 왜 가능성이 더 높은지','O'],['to make bad decisions','나쁜 결정을 내릴','O'],['may explains','설명해 줄 수도 있다','X']],
+   blocks:[['This','이것은','S'],['may ⟦explain|explains⟧','설명해 줄 수도 있다','V'],['why ⟦some teens are|are some teens|some teens is|some teen are⟧ more likely','일부 십 대가 왜 가능성이 더 높은지','O'],['to make bad decisions','나쁜 결정을 내릴','O']],
    tip:'why + 주어 + 동사 → why <b>some teens are</b>. 조동사 may 뒤 동사원형 <b>explain</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 간접의문문 + 수동',what:'카드를 누르면 영어가 열립니다. 의문사 뒤 주어와 동사 순서를 보세요.',type:'gallery',
   tabs:[['all','전체'],['wh','의문사 + 주어 + 동사'],['pass','의문사 + 주어 + be p.p.'],['if','whether/if + 주어 + 동사']],
@@ -358,7 +358,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
 function chMode(){return cur<2?'stack':'cycle'}
 function chOpts(item){const m=item.b[0].match(/⟦([^⟧]+)⟧/);if(!m)return null;const o=m[1].split('|');
   if(item.ord)return item.ord;
-  if(chMode()==='stack'){item.ord=(item.i+cur)%2?[o[1],o[0]]:[o[0],o[1]]}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
+  if(chMode()==='stack'){const r=(item.i+cur)%o.length;item.ord=o.slice(r).concat(o.slice(0,r))}else{const rest=o.slice(2);const r=shuffle(rest.concat([o[0]]).map((x,i)=>({i,b:x})),item.i*5+cur+1).map(x=>x.b);if(r.length>2&&r[0]===o[0])r.push(r.shift());item.ord=[o[1]].concat(r);item.sel=0}
   return item.ord}
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
   b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');
@@ -417,7 +417,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
-  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(' 쓰지 않는 블록이 섞여 있습니다.','');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
+  const t=document.createElement('div');t.className='task';let wt=st.what;if(st.blocks&&st.blocks.some(b=>b[0].includes('⟦'))){if(!st.blocks.some(b=>b[2][0]==='X'))wt=wt.replace(/ 쓰지 않는[^.]*블록이 섞여 있습니다\./,'');wt+=cur<2?' 블록 속 위아래 단어 중 맞는 것을 고르세요.':' 점선 단어는 누를 때마다 형태가 바뀝니다.'}
   t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+wt+'</span>';
   const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
