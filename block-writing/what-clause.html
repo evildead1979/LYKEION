@@ -152,6 +152,7 @@ svg.arw polygon{fill:var(--M)}
 .ko-sent .chunk{display:inline;padding:6px 6px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ko-sent .chunk::before{top:-24px}
 .mstyle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.mstyle>span{min-width:6.2em}.mstyle .level{flex:1;display:flex}.mstyle .level button{flex:1}
 .mstyle .level button{padding:8px 14px;font-size:15px}
 .anatomy .cap .w{font:600 clamp(22px,2.4vw,30px) var(--en);padding:6px 12px;border-radius:8px}
 .kline .w,.kline .cap .w{font:700 20px var(--ko)}
@@ -225,6 +226,8 @@ svg.arw polygon{fill:var(--M)}
       <div class="pop" id="pop" hidden>
         <div class="mstyle"><span>꾸밈 표시</span><div class="level" role="group" aria-label="꾸밈 표시 방식">
           <button id="ms-box" class="on">상자</button><button id="ms-chunk">덩어리</button></div></div>
+        <div class="mstyle"><span>한글 동사 색</span><div class="level" role="group" aria-label="한글 동사 색 표시">
+          <button id="kc-on" class="on">켜기</button><button id="kc-off">끄기</button></div></div>
       </div>
     </div>
     </div>
@@ -379,7 +382,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
 
 function render(){stairs();const st=cs();work.innerHTML='';
   const t=document.createElement('div');t.className='task';t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+st.what+'</span>';
-  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(st.type==='blocks'||level==='basic')?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
+  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(kcolor!=='off'&&(st.type==='blocks'||level==='basic'))?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
   if(st.type==='blocks'){work.appendChild(lanes('pool','ans',st.showKo,false,'ok'))}
   if(st.type==='reorder'){work.appendChild(lanes('kpool','kans',false,true,'koOk'));
@@ -390,7 +393,7 @@ function render(){stairs();const st=cs();work.innerHTML='';
     work.appendChild(tabs);const grid=document.createElement('div');grid.className='ggrid';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
       const tag=(PAGE.tagMap||{})[it.k]||it.k;
-      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko,it.kv)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
+      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko,kcolor!=='off'?it.kv:null)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
       c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
@@ -449,6 +452,9 @@ function drawArrows(){work.querySelectorAll('svg.arw').forEach(x=>x.remove());if
     lb.setAttribute('style','fill:var(--M);font:700 14px var(--ko)');lb.textContent='꾸밈';
     sv.append(pth,hd,lb);host.appendChild(sv)})}
 addEventListener('resize',()=>requestAnimationFrame(drawArrows));
+let kcolor='on';try{kcolor=localStorage.getItem('kcolor')||'on'}catch(e){}
+const kcSync=()=>['on','off'].forEach(k=>$('#kc-'+k).classList.toggle('on',kcolor===k));
+['on','off'].forEach(k=>$('#kc-'+k).onclick=()=>{kcolor=k;try{localStorage.setItem('kcolor',k)}catch(e){}kcSync();render()});kcSync();
 ['box','chunk'].forEach(k=>$('#ms-'+k).onclick=()=>{mstyle=k;try{localStorage.setItem('mstyle',k)}catch(e){}render()});
 const MAN=[
  ['조건 표시','단어 수, 꼭 쓸 단어, 형태 바꿔도 되는지 동그라미'],
