@@ -1,4 +1,4 @@
-<title>영작 계단 · 분사 수식</title>
+<title>블록 영작 · 분사 후치수식</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <style>
@@ -85,6 +85,12 @@ main{overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:
 .r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V);background:var(--V-bg)}
 .r-O{color:var(--O);background:var(--O-bg)}.r-C{color:var(--C);background:var(--C-bg)}.r-M{color:var(--M);background:var(--M-bg)}
 .r-N{color:var(--fg);background:var(--slot)}
+.r-X{color:var(--V);background:var(--V-bg)}.r-A{color:var(--muted);background:var(--slot)}
+:root{--A:#a3abbd;--X:#ff7a6e;--T:#8fadff;--P:#a3abbd}
+.r-P,.r-B{color:var(--muted);background:var(--slot)}:root{--B:#a3abbd}
+.r-T{color:var(--S);background:transparent;border:0!important;border-bottom:6px dashed var(--S)!important;border-radius:0}
+.src{font-size:14px;color:var(--muted);font-weight:500}
+.gsrc{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .anatomy{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
 .an{display:flex;flex-direction:column;align-items:center;gap:4px}
 .an .w{font:600 clamp(22px,2.4vw,30px) var(--en);padding:6px 12px;border-radius:8px}
@@ -239,49 +245,53 @@ svg.arw polygon{fill:var(--M)}
 <aside class="manual" id="manual" hidden aria-label="문장 조립 설명서"></aside>
 
 <script>
+const PAGE={title:'분사 후치수식',crumb:'SEASON 1 · WEEK 03 · 3-1',head:'명사 뒤에서 꾸미는 분사',
+ tagMap:{ing:'-ing (능동)',pp:'p.p. (수동)',pair:'짝 비교'},trapLabel:'수일치 함정',
+ hint:'명사가 하는 일이면 -ing, 당하는 일이면 p.p. 꾸밈 상자를 건너뛰고 주어에 동사를 맞췄는지도 보세요.',checkLine:'명사 + -ing(하는) / p.p.(당한) 꾸밈 상자'};
 const STEPS=[
- {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요.',type:'blocks',ko:'[영어로 쓰인] {그 편지는} 읽기 어려웠다.',kv:'어려웠다',showKo:true,
-  blocks:[['The letter','그 편지는','S'],['written in English','영어로 쓰인','M'],['was','~였다','V'],['hard to read','읽기 어려운','C']],
+ {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 블록이 섞여 있습니다.',type:'blocks',src:'LK',ko:'[영어로 쓰인] {그 편지는} 읽기 어려웠다.',kv:'어려웠다',showKo:true,
+  blocks:[['The letter','그 편지는','S'],['written in English','영어로 쓰인','M'],['was','~였다','V'],['hard to read','읽기 어려운','C'],['writing in English','영어로 쓰는','XM'],['wrote in English','영어로 썼다','XM']],
   tip:'<b>written in English</b>가 명사 <b>The letter</b> 바로 뒤에 붙어서 꾸밉니다. 한국어는 꾸미는 말이 앞, 영어는 뒤.'},
- {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'블록이 늘었습니다. 뜻을 보며 영어 어순으로 놓으세요.',type:'blocks',ko:'[100년 전에 강 위에 지어진] {그 오래된 다리는} 여전히 튼튼하다.',kv:'튼튼하다',showKo:true,
-  blocks:[['The old bridge','그 오래된 다리는','S'],['built','지어진','M'],['over the river','강 위에','M'],['100 years ago','100년 전에','M'],['is','~이다','V'],['still strong','여전히 튼튼한','C']],
+ {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'블록이 늘었습니다. 뜻을 보며 영어 어순으로 놓으세요.',type:'blocks',src:'LK',ko:'[100년 전에 강 위에 지어진] {그 오래된 다리는} 여전히 튼튼하다.',kv:'튼튼하다',showKo:true,
+  blocks:[['The old bridge','그 오래된 다리는','S'],['built','지어진','M'],['over the river','강 위에','M'],['100 years ago','100년 전에','M'],['is','~이다','V'],['still strong','여전히 튼튼한','C'],['building','짓는','XM'],['are','~이다','X']],
   tip:'한국어는 <b>언제 → 어디에 → 지어진 → 다리</b>, 영어는 거꾸로 <b>다리 → 지어진 → 어디에 → 언제</b>. 다리는 <b>지어진</b>(수동) 것이라 p.p.'},
- {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'이번엔 블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'[어제 아빠가 공원에서 찍은] {사진들은} 아름답다.',kv:'아름답다',showKo:false,
-  blocks:[['The pictures','사진들은','S'],['taken','찍힌','M'],['in the park','공원에서','M'],['by my father','아빠에 의해','M'],['yesterday','어제','M'],['are','~이다','V'],['beautiful','아름다운','C']],
+ {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'이번엔 블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',src:'LK',ko:'[어제 아빠가 공원에서 찍은] {사진들은} 아름답다.',kv:'아름답다',showKo:false,
+  blocks:[['The pictures','사진들은','S'],['taken','찍힌','M'],['in the park','공원에서','M'],['by my father','아빠에 의해','M'],['yesterday','어제','M'],['are','~이다','V'],['beautiful','아름다운','C'],['taking','찍는','XM'],['is','~이다','X']],
   tip:'"아빠가 찍은"이지만 사진 입장에서는 <b>찍힌</b> 것 → taken by my father. 명사 뒤에 <b>어떤 → 어디서 → 누구에 의해 → 언제</b> 순으로 붙습니다.'},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 분사가 명사를 꾸미는 여러 모습',what:'카드를 누르면 영어가 열립니다. 상자 위치를 계속 보세요.',type:'gallery',
+  tabs:[['all','전체'],['ing','-ing (능동)'],['pp','p.p. (수동)'],['pair','짝 비교']],
   items:[
-  {"k": "ing", "ko": "[무대 위에서 춤추는] {그 소녀는} 내 사촌이다.", "kv": "사촌이다", "parts": [["The girl", "S"], ["dancing on the stage", "M"], ["is", "V"], ["my cousin", "C"]]},
-  {"k": "pp", "ko": "[엄마가 구운] {케이크는} 맛있었다.", "kv": "맛있었다", "parts": [["The cake", "S"], ["baked by my mom", "M"], ["was", "V"], ["delicious", "C"]]},
-  {"k": "ing", "ko": "[버스를 기다리는] {그 남자는} 피곤해 보인다.", "kv": "보인다", "parts": [["The man", "S"], ["waiting for the bus", "M"], ["looks", "V"], ["tired", "C"]]},
-  {"k": "pp", "ko": "[폭풍에 깨진] {창문은} 위험하다.", "kv": "위험하다", "parts": [["The window", "S"], ["broken by the storm", "M"], ["is", "V"], ["dangerous", "C"]]},
-  {"k": "ing", "ko": "[도서관에서 공부하는] {학생들은} 조용하다.", "kv": "조용하다", "parts": [["The students", "S"], ["studying in the library", "M"], ["are", "V"], ["quiet", "C"]]},
-  {"k": "pp", "ko": "[그녀가 쓴] {책들은} 인기가 있다.", "kv": "있다", "parts": [["The books", "S"], ["written by her", "M"], ["are", "V"], ["popular", "C"]]},
-  {"k": "ing", "ko": "[문 앞에서 짖고 있는] {그 개는} 배가 고프다.", "kv": "고프다", "parts": [["The dog", "S"], ["barking at the door", "M"], ["is", "V"], ["hungry", "C"]]},
-  {"k": "pp", "ko": "[브라질에서 쓰이는] {언어는} 포르투갈어이다.", "kv": "포르투갈어이다", "parts": [["The language", "S"], ["spoken in Brazil", "M"], ["is", "V"], ["Portuguese", "C"]]},
-  {"k": "ing", "ko": "[공원에서 친구들과 축구를 하고 있는] {그 소년은} 내 남동생이다.", "kv": "남동생이다", "parts": [["The boy", "S"], ["playing soccer with his friends in the park", "M"], ["is", "V"], ["my brother", "C"]]},
-  {"k": "pp", "ko": "[프랑스에서 고흐가 그린] {그림들은} 매우 유명하다.", "kv": "유명하다", "parts": [["The pictures", "S"], ["painted by Van Gogh in France", "M"], ["are", "V"], ["very famous", "C"]]},
-  {"k": "pair", "ko": "[벽을 칠하고 있는] {그 소년은} 키가 크다.", "kv": "크다", "parts": [["The boy", "S"], ["painting the wall", "M"], ["is", "V"], ["tall", "C"]]},
-  {"k": "pair", "ko": "[그 소년이 칠한] {벽은} 하얗다.", "kv": "하얗다", "parts": [["The wall", "S"], ["painted by the boy", "M"], ["is", "V"], ["white", "C"]]}],
-  adv:{tag:'패턴 모음 (실전반) · 긴 꾸밈 + 수일치 함정',items:[
-    {"k": "ing", "trap": true, "ko": "[그 지역의 환경 문제를 연구하는] {과학자들은} 낙관적이다.", "kv": "낙관적이다", "parts": [["The scientists", "S"], ["studying environmental problems in the region", "M"], ["are", "V"], ["optimistic", "C"]]},
-    {"k": "pp", "trap": true, "ko": "[수천 명의 학생들에게서 수집된] {정보는} 놀라웠다.", "kv": "놀라웠다", "parts": [["The information", "S"], ["collected from thousands of students", "M"], ["was", "V"], ["surprising", "C"]]},
-    {"k": "ing", "trap": true, "ko": "[그 두 그루의 키 큰 나무 뒤에 서 있는] {그 남자는} 나의 삼촌이다.", "kv": "삼촌이다", "parts": [["The man", "S"], ["standing behind the two tall trees", "M"], ["is", "V"], ["my uncle", "C"]]},
-    {"k": "pp", "trap": true, "ko": "[지역 주민들이 도서관에 기증한] {책들은} 상태가 좋다.", "kv": "좋다", "parts": [["The books", "S"], ["donated to the library by local residents", "M"], ["are", "V"], ["in good condition", "C"]]},
-    {"k": "ing", "trap": true, "ko": "[기말고사를 준비하는] {학생들은} 충분한 수면이 필요하다.", "kv": "필요하다", "parts": [["Students", "S"], ["preparing for the final exam", "M"], ["need", "V"], ["enough sleep", "O"]]},
-    {"k": "pp", "trap": true, "ko": "[위원회 위원들이 내린] {결정은} 예상 밖이었다.", "kv": "예상 밖이었다", "parts": [["The decision", "S"], ["made by the committee members", "M"], ["was", "V"], ["unexpected", "C"]]},
-    {"k": "ing", "trap": true, "ko": "[이 전기차들을 생산하는] {그 회사는} 전 세계적으로 유명하다.", "kv": "유명하다", "parts": [["The company", "S"], ["producing these electric cars", "M"], ["is", "V"], ["famous worldwide", "C"]]},
-    {"k": "pp", "trap": true, "ko": "[박물관 본관에 전시된] {그림들은} 많은 방문객을 끌어모은다.", "kv": "끌어모은다", "parts": [["The paintings", "S"], ["displayed in the main hall of the museum", "M"], ["attract", "V"], ["many visitors", "O"]]},
-    {"k": "ing", "trap": true, "ko": "[마을의 노인들을 돕는] {자원봉사자들은} 행복해 보인다.", "kv": "보인다", "parts": [["The volunteers", "S"], ["helping elderly people in the village", "M"], ["look", "V"], ["happy", "C"]]},
-    {"k": "pp", "trap": false, "ko": "[할아버지가 프랑스어로 쓴] {편지는} 아주 오래되었다.", "kv": "오래되었다", "parts": [["The letter", "S"], ["written in French by my grandfather", "M"], ["is", "V"], ["very old", "C"]]},
-    {"k": "pair", "trap": false, "ko": "[그 유명한 과학자를 인터뷰하던] {학생들은} 긴장했다.", "kv": "긴장했다", "parts": [["The students", "S"], ["interviewing the famous scientist", "M"], ["were", "V"], ["nervous", "C"]]},
-    {"k": "pair", "trap": false, "ko": "[학생들에게 인터뷰를 받은] {그 과학자는} 침착했다.", "kv": "침착했다", "parts": [["The scientist", "S"], ["interviewed by the students", "M"], ["was", "V"], ["calm", "C"]]}],
+  {"src":"LK","k": "ing", "ko": "[무대 위에서 춤추는] {그 소녀는} 내 사촌이다.", "kv": "사촌이다", "parts": [["The girl", "S"], ["dancing on the stage", "M"], ["is", "V"], ["my cousin", "C"]]},
+  {"src":"LK","k": "pp", "ko": "[엄마가 구운] {케이크는} 맛있었다.", "kv": "맛있었다", "parts": [["The cake", "S"], ["baked by my mom", "M"], ["was", "V"], ["delicious", "C"]]},
+  {"src":"LK","k": "ing", "ko": "[버스를 기다리는] {그 남자는} 피곤해 보인다.", "kv": "보인다", "parts": [["The man", "S"], ["waiting for the bus", "M"], ["looks", "V"], ["tired", "C"]]},
+  {"src":"LK","k": "pp", "ko": "[폭풍에 깨진] {창문은} 위험하다.", "kv": "위험하다", "parts": [["The window", "S"], ["broken by the storm", "M"], ["is", "V"], ["dangerous", "C"]]},
+  {"src":"LK","k": "ing", "ko": "[도서관에서 공부하는] {학생들은} 조용하다.", "kv": "조용하다", "parts": [["The students", "S"], ["studying in the library", "M"], ["are", "V"], ["quiet", "C"]]},
+  {"src":"LK","k": "pp", "ko": "[그녀가 쓴] {책들은} 인기가 있다.", "kv": "있다", "parts": [["The books", "S"], ["written by her", "M"], ["are", "V"], ["popular", "C"]]},
+  {"src":"LK","k": "ing", "ko": "[문 앞에서 짖고 있는] {그 개는} 배가 고프다.", "kv": "고프다", "parts": [["The dog", "S"], ["barking at the door", "M"], ["is", "V"], ["hungry", "C"]]},
+  {"src":"LK","k": "pp", "ko": "[브라질에서 쓰이는] {언어는} 포르투갈어이다.", "kv": "포르투갈어이다", "parts": [["The language", "S"], ["spoken in Brazil", "M"], ["is", "V"], ["Portuguese", "C"]]},
+  {"src":"LK","k": "ing", "ko": "[공원에서 친구들과 축구를 하고 있는] {그 소년은} 내 남동생이다.", "kv": "남동생이다", "parts": [["The boy", "S"], ["playing soccer with his friends in the park", "M"], ["is", "V"], ["my brother", "C"]]},
+  {"src":"LK","k": "pp", "ko": "[프랑스에서 고흐가 그린] {그림들은} 매우 유명하다.", "kv": "유명하다", "parts": [["The pictures", "S"], ["painted by Van Gogh in France", "M"], ["are", "V"], ["very famous", "C"]]},
+  {"src":"LK","k": "pair", "ko": "[벽을 칠하고 있는] {그 소년은} 키가 크다.", "kv": "크다", "parts": [["The boy", "S"], ["painting the wall", "M"], ["is", "V"], ["tall", "C"]]},
+  {"src":"LK","k": "pair", "ko": "[그 소년이 칠한] {벽은} 하얗다.", "kv": "하얗다", "parts": [["The wall", "S"], ["painted by the boy", "M"], ["is", "V"], ["white", "C"]]}],
+  adv:{tag:'패턴 모음 (실전반) · 긴 꾸밈 + 수일치 함정',tabs:[['all','전체'],['ing','-ing (능동)'],['pp','p.p. (수동)']],items:[
+    {"src":"LK","k": "ing", "trap": true, "ko": "[그 지역의 환경 문제를 연구하는] {과학자들은} 낙관적이다.", "kv": "낙관적이다", "parts": [["The scientists", "S"], ["studying environmental problems in the region", "M"], ["are", "V"], ["optimistic", "C"]]},
+    {"src":"LK","k": "pp", "trap": true, "ko": "[수천 명의 학생들에게서 수집된] {정보는} 놀라웠다.", "kv": "놀라웠다", "parts": [["The information", "S"], ["collected from thousands of students", "M"], ["was", "V"], ["surprising", "C"]]},
+    {"src":"LK","k": "ing", "trap": true, "ko": "[그 두 그루의 키 큰 나무 뒤에 서 있는] {그 남자는} 나의 삼촌이다.", "kv": "삼촌이다", "parts": [["The man", "S"], ["standing behind the two tall trees", "M"], ["is", "V"], ["my uncle", "C"]]},
+    {"src":"LK","k": "pp", "trap": true, "ko": "[지역 주민들이 도서관에 기증한] {책들은} 상태가 좋다.", "kv": "좋다", "parts": [["The books", "S"], ["donated to the library by local residents", "M"], ["are", "V"], ["in good condition", "C"]]},
+    {"src":"LK","k": "ing", "trap": true, "ko": "[기말고사를 준비하는] {학생들은} 충분한 수면이 필요하다.", "kv": "필요하다", "parts": [["Students", "S"], ["preparing for the final exam", "M"], ["need", "V"], ["enough sleep", "O"]]},
+    {"src":"LK","k": "pp", "trap": true, "ko": "[위원회 위원들이 내린] {결정은} 예상 밖이었다.", "kv": "예상 밖이었다", "parts": [["The decision", "S"], ["made by the committee members", "M"], ["was", "V"], ["unexpected", "C"]]},
+    {"src":"LK","k": "ing", "trap": true, "ko": "[이 전기차들을 생산하는] {그 회사는} 전 세계적으로 유명하다.", "kv": "유명하다", "parts": [["The company", "S"], ["producing these electric cars", "M"], ["is", "V"], ["famous worldwide", "C"]]},
+    {"src":"LK","k": "pp", "trap": true, "ko": "[박물관 본관에 전시된] {그림들은} 많은 방문객을 끌어모은다.", "kv": "끌어모은다", "parts": [["The paintings", "S"], ["displayed in the main hall of the museum", "M"], ["attract", "V"], ["many visitors", "O"]]},
+    {"src":"LK","k": "ing", "trap": true, "ko": "[마을의 노인들을 돕는] {자원봉사자들은} 행복해 보인다.", "kv": "보인다", "parts": [["The volunteers", "S"], ["helping elderly people in the village", "M"], ["look", "V"], ["happy", "C"]]},
+    {"src":"LK","k": "pp", "trap": false, "ko": "[할아버지가 프랑스어로 쓴] {편지는} 아주 오래되었다.", "kv": "오래되었다", "parts": [["The letter", "S"], ["written in French by my grandfather", "M"], ["is", "V"], ["very old", "C"]]},
+    {"src":"LK","k": "pair", "trap": false, "ko": "[그 유명한 과학자를 인터뷰하던] {학생들은} 긴장했다.", "kv": "긴장했다", "parts": [["The students", "S"], ["interviewing the famous scientist", "M"], ["were", "V"], ["nervous", "C"]]},
+    {"src":"LK","k": "pair", "trap": false, "ko": "[학생들에게 인터뷰를 받은] {그 과학자는} 침착했다.", "kv": "침착했다", "parts": [["The scientist", "S"], ["interviewed by the students", "M"], ["was", "V"], ["calm", "C"]]}],
     tip:'꾸밈 상자가 길어져도 동사의 짝은 <b>상자 앞 명사</b>. 상자 안의 명사(<b>the region, students, trees</b>…)에 동사 수를 맞추면 함정에 걸립니다.'},
   tip:'<b>-ing</b>는 명사가 직접 <b>하는</b> 것(능동), <b>p.p.</b>는 명사가 <b>당하는</b> 것(수동). 어느 쪽이든 자리는 항상 <b>명사 바로 뒤</b>.'},
- {name:'보기로 쓰기',tag:'4칸 · 〈보기〉 단어로 직접 쓰기',what:'〈보기〉를 모두 쓰되, 필요하면 형태를 바꾸세요.',type:'write',ko:'[무대 위에서 노래하고 있는] {그 소녀는} 내 여동생이다.',kv:'여동생이다',parts:[['The girl','S'],['singing on the stage','M'],['is','V'],['my sister','C']],
-  bogi:['be','on the stage','my sister','sing','the girl'],words:8,answers:['the girl singing on the stage is my sister'],
+ {name:'보기로 쓰기',tag:'4칸 · 〈보기〉 단어로 직접 쓰기',what:'〈보기〉를 모두 쓰되, 필요하면 형태를 바꾸세요.',type:'write',src:'LK',ko:'[무대 위에서 노래하고 있는] {그 소녀는} 내 여동생이다.',kv:'여동생이다',parts:[['The girl','S'],['singing on the stage','M'],['is','V'],['my sister','C']],
+  bogi:['be','on the stage','my sister','sing','the girl'],words:9,answers:['the girl singing on the stage is my sister'],
   model:'The girl singing on the stage is my sister.',tip:'sing → <b>singing</b>, be → <b>is</b>. 형태 바꾸기가 이번 칸의 새 요소입니다.'},
- {name:'내신 실전',tag:'5칸 · 내신 조건 영작',what:'조건에 맞게 영작하세요.',type:'write',ko:'[그 화가가 그린] {그림은} 매우 비쌌다.',kv:'비쌌다',parts:[['The picture','S'],['painted by the artist','M'],['was','V'],['very expensive','C']],
+ {name:'내신 실전',tag:'5칸 · 내신 조건 영작',what:'조건에 맞게 영작하세요.',type:'write',src:'LK',ko:'[그 화가가 그린] {그림은} 매우 비쌌다.',kv:'비쌌다',parts:[['The picture','S'],['painted by the artist','M'],['was','V'],['very expensive','C']],
   cond:['분사를 사용하여 명사를 뒤에서 수식할 것','paint, artist, expensive를 활용할 것','9단어로 쓸 것'],words:9,
   answers:['the picture painted by the artist was very expensive','the painting painted by the artist was very expensive'],
   model:'The picture painted by the artist was very expensive.',
@@ -293,17 +303,21 @@ const STEPS=[
     model:'The students reading English novels in the library are my classmates.',
     tip:'read → <b>reading</b>(학생들이 읽는 것, 능동). 동사 바로 앞이 단수 <b>the library</b>라 is로 쓰기 쉽지만, 진짜 주어는 상자 앞의 <b>The students</b> → <b>are</b>.'},tip:'그림은 <b>그려진</b> 것 → painted. 행위자는 by the artist로 분사구 안에 넣습니다.'}
 ];
-const LABEL={S:'주어',V:'동사',O:'목적어',C:'보어',M:'수식'};
+const LABEL=Object.assign({S:'주어',V:'동사',O:'목적어',C:'보어',M:'수식',A:'부사구',X:'동사',T:'진짜 주어',P:'의미상 주어',B:'by 행위자'},PAGE.labels||{});
+const CAPLB=PAGE.capLabel||'◀ 앞 명사 꾸밈',KOCAP=PAGE.koCapLabel||'꾸밈 ▶';
+const core=st=>st.parts||st.blocks.filter(b=>b[2][0]!=='X');
+const roleCls=r=>r[0]==='X'?(r.slice(1)||'V'):r;
+const srcLabel=id=>{if(!id)return '';const m=id.match(/^G(\d)-(\d{4})-(\d{2})-(\w+)/);return m?'고'+m[1]+' '+m[2]+'년 '+(+m[3])+'월 '+m[4]+'번':(id==='LK'?'리케이온 제작':id)};
 let gfilter='all',gopen=new Set(),gsel=0;
 let level='basic',cur=0,done=new Set(),state={},showing=false;
 const $=s=>document.querySelector(s),work=$('#work');
 const shuffle=(a,seed)=>{a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   if(a.every((x,i)=>x.i===i)&&a.length>1)a.push(a.shift());return a};
-const norm=t=>t.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+const norm=t=>t.replace(/[’‘]/g,"'").toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
 const cs=()=>{const st=STEPS[cur];return level==='adv'&&st.adv?Object.assign({},st,st.adv):st};
 const minStep=()=>level==='adv'?2:0;
 
-function initState(){const st=STEPS[cur];gopen=new Set();gsel=0;gfilter='all';state={phase:0,ans:[],kans:[],ok:false,koOk:false,text:''};showing=false;
+function initState(){const st=cs();gopen=new Set();gsel=0;gfilter='all';state={phase:0,ans:[],kans:[],ok:false,koOk:false,text:''};showing=false;
   state.pool=shuffle(st.blocks?st.blocks.map((b,i)=>({i,b})):[],cur*7+3);
   if(st.kochips)state.kpool=shuffle(st.kochips.map((b,i)=>({i,b})),11);}
 
@@ -312,7 +326,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
   b.innerHTML='<span class="sn">'+(done.has(i)?'✓':(s.num||(i<3?i+1:i)))+'</span><span class="sl">'+s.name+'</span>';b.style.height=(30+i*7)+'px';b.title=s.tag;b.onclick=()=>{cur=i;initState();render()};el.appendChild(b)})}
 
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
-  b.className='blk r-'+r+(cls?' '+cls:'');b.innerHTML=en+(showKo?'<span class="k">'+ko+'</span>':'');return b}
+  b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');b.innerHTML=en+(showKo?'<span class="k">'+ko+'</span>':'');return b}
 
 function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:10px';
   const ll=document.createElement('div');ll.className='lane-label';ll.textContent=isKo?'영어 어순 한국어':'내 문장';
@@ -320,17 +334,17 @@ function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElem
   let cap=null;
   state[ansKey].forEach((it,k)=>{const b=isKo?koEl(it):blockEl(it,showKo);if(it.wrong)b.classList.add('wrong');
     b.onclick=()=>{if(state[okFlag])return;state[ansKey].splice(k,1);state[poolKey].push(it);clearWrong();render()};
-    if(!isKo&&it.b[2]==='M'){if(!cap){cap=document.createElement('div');cap.className='cap';cap.dataset.lb='◀ 앞 명사 꾸밈';lane.appendChild(cap);
+    if(!isKo&&it.b[2]==='M'){if(!cap){cap=document.createElement('div');cap.className='cap';cap.dataset.lb=CAPLB;lane.appendChild(cap);
         const prev=cap.previousElementSibling;if(prev)prev.classList.add('isnoun')}cap.appendChild(b)}
     else{cap=null;lane.appendChild(b)}});
   if(!state[ansKey].length){const p=document.createElement('span');p.className='note';p.textContent='아래 블록을 순서대로 누르세요';lane.appendChild(p)}
   const pool=document.createElement('div');pool.className='pool';
   state[poolKey].forEach((it,k)=>{const b=isKo?koEl(it):blockEl(it,showKo);b.onclick=()=>{state[poolKey].splice(k,1);state[ansKey].push(it);clearWrong();render()};pool.appendChild(b)});
   wrap.append(ll,lane,pool);return wrap}
-const koHTML=t=>t.replace(/\[(.+?)\]/,'<span class="cap" data-lb="꾸밈 ▶">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
+const koHTML=t=>t.replace(/\[(.+?)\]/,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
 const roleOf=p=>p[p.length-1];
 function capRow(parts,txt,labels,extraCls){const a=document.createElement('div');a.className='anatomy'+(extraCls?' '+extraCls:'');let i=0;
-  while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb='◀ 앞 명사 꾸밈';
+  while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb=CAPLB;
       while(i<parts.length&&roleOf(parts[i])==='M'){const w=document.createElement('span');w.className='w r-M';w.textContent=txt(parts[i]);c.appendChild(w);i++}a.appendChild(c)}
     else{const an=document.createElement('div');an.className='an';const r=roleOf(parts[i]);
       const noun=(i+1<parts.length&&roleOf(parts[i+1])==='M');
@@ -342,24 +356,24 @@ function clearWrong(){['ans','kans'].forEach(k=>state[k].forEach(x=>delete x.wro
 function anatomy(st){const a=document.createElement('div');a.className='anatomy';const bl=st.blocks;let i=0;
   while(i<bl.length){if(bl[i][2]==='M'){const g=document.createElement('div');g.className='group';const ws=document.createElement('div');ws.className='ws';
       while(i<bl.length&&bl[i][2]==='M'){const w=document.createElement('span');w.className='w r-M';w.textContent=bl[i][0];ws.appendChild(w);i++}
-      g.innerHTML='';g.appendChild(ws);const br=document.createElement('div');br.className='brace';const lb=document.createElement('div');lb.className='lb';lb.textContent='↖ 앞 명사를 꾸미는 분사구';g.append(br,lb);a.appendChild(g)}
+      g.innerHTML='';g.appendChild(ws);const br=document.createElement('div');br.className='brace';const lb=document.createElement('div');lb.className='lb';lb.textContent='↖ 앞 명사를 꾸미는 상자';g.append(br,lb);a.appendChild(g)}
     else{const an=document.createElement('div');an.className='an';an.innerHTML='<span class="w r-'+bl[i][2]+'">'+bl[i][0]+'</span><span class="lb" style="color:var(--'+bl[i][2]+')">'+LABEL[bl[i][2]]+'</span>';a.appendChild(an);i++}}
   return a}
 
 function render(){stairs();const st=cs();work.innerHTML='';
   const t=document.createElement('div');t.className='task';t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+st.what+'</span>';
-  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko):'';work.append(t);if(st.ko)work.append(ko);
+  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
   if(st.type==='blocks'){work.appendChild(lanes('pool','ans',st.showKo,false,'ok'))}
   if(st.type==='reorder'){work.appendChild(lanes('kpool','kans',false,true,'koOk'));
     if(state.koOk){work.appendChild(lanes('pool','ans',false,false,'ok'))}}
   if(st.type==='gallery'){const tabs=document.createElement('div');tabs.className='gtabs';
-    [['all','전체'],['ing','-ing (~하는)'],['pp','p.p. (~된)'],['pair','짝 비교']].concat(st.items.some(x=>x.trap)?[['trap','수일치 함정']]:[]).forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.className=gfilter===k?'on':'';b.onclick=()=>{gfilter=k;render()};tabs.appendChild(b)});
+    st.tabs.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.className=gfilter===k?'on':'';b.onclick=()=>{gfilter=k;render()};tabs.appendChild(b)});
     const all=document.createElement('button');all.textContent=gopen.size?'모두 접기':'모두 펼치기';all.onclick=()=>{if(gopen.size)gopen.clear();else st.items.forEach((_,i)=>gopen.add(i));render()};tabs.appendChild(all);
     work.appendChild(tabs);const grid=document.createElement('div');grid.className='ggrid';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
-      const tag=it.k==='pair'?(it.parts[1][0].split(' ')[0].endsWith('ing')?'짝 · -ing 능동':'짝 · p.p. 수동'):(it.k==='ing'?'-ing · 하는 (능동)':'p.p. · 된 (수동)');
-      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">수일치 함정</span>':'')+'</div>';
+      const tag=(PAGE.tagMap||{})[it.k]||it.k;
+      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
       c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
@@ -372,12 +386,12 @@ function render(){stairs();const st=cs();work.innerHTML='';
     ta.oninput=upd;upd();work.append(ta,wc)}
   work.appendChild(fb);
   if(state.ok){fb.className='feedback ok';fb.textContent='정답! 문장 구조를 확인하세요.';
-    work.appendChild(capRow(st.parts||st.blocks,p=>p[0],true));
+    work.appendChild(capRow(core(st),p=>p[0],true));
     if(st.blocks){const eo=document.createElement('div');eo.className='model';eo.innerHTML='<div class="lb2">영어 어순으로 읽으면</div>';
-      eo.appendChild(capRow(st.blocks,p=>p[1],false,'kline'));work.appendChild(eo)}
+      eo.appendChild(capRow(core(st),p=>p[1],false,'kline'));work.appendChild(eo)}
     const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
   if(showing&&!state.ok){const m=document.createElement('div');m.className='model';
-    m.innerHTML='<div class="lb2" style="margin-bottom:16px">정답</div>';m.appendChild(capRow(st.parts||st.blocks,p=>p[0],true));
+    m.innerHTML='<div class="lb2" style="margin-bottom:16px">정답</div>';m.appendChild(capRow(core(st),p=>p[0],true));
     const tp=document.createElement('div');tp.className='note';tp.style.marginTop='8px';tp.innerHTML=st.tip;m.appendChild(tp);work.appendChild(m)}
   decorate();
   if(!$('#manual').hidden)manual();
@@ -388,12 +402,12 @@ function check(){const st=cs(),fb=()=>$('#fb');
   if(st.type==='reorder'&&!state.koOk){const wrongAt=judge(state.kans,st.kochips.length,(it,k)=>it.b[2]===k);
     if(wrongAt===null){state.koOk=true;render();$('#fb').className='feedback ok';$('#fb').textContent='좋아요. 이 순서대로 영어 블록을 놓아 보세요.'}
     else bad(wrongAt,'lane-kans');return}
-  if(st.type==='blocks'||st.type==='reorder'){const wrongAt=judge(state.ans,st.blocks.length,(it,k)=>it.i===k);
+  if(st.type==='blocks'||st.type==='reorder'){const wrongAt=judge(state.ans,core(st).length,(it,k)=>it.i===k&&it.b[2][0]!=='X');
     if(wrongAt===null){state.ok=true;done.add(cur);render()}else bad(wrongAt,'lane-ans');return}
   if(st.type==='write'){const n=norm(state.text);if(st.answers.includes(n)){state.ok=true;done.add(cur);render()}
     else{const cnt=n?n.split(' ').length:0;render();const f=$('#fb');f.className='feedback bad';
-      f.textContent=cnt!==st.words?'단어 수를 확인하세요 ('+cnt+'/'+st.words+').':'분사의 형태(-ing / p.p.)와 위치를 다시 보세요.'}}}
-function judge(arr,len,fn){if(arr.length<len)return 'short';let w=[];arr.forEach((it,k)=>{if(!fn(it,k))w.push(k)});return w.length?w:null}
+      f.textContent=cnt!==st.words?'단어 수를 확인하세요 ('+cnt+'/'+st.words+').':(st.hint||PAGE.hint||'형태와 어순을 다시 보세요.')}}}
+function judge(arr,len,fn){if(arr.length<len&&arr.every((it,k)=>fn(it,k)))return 'short';let w=[];arr.forEach((it,k)=>{if(!fn(it,k))w.push(k)});return w.length?w:null}
 function bad(w,laneId){const arr=laneId==='lane-kans'?state.kans:state.ans;
   if(w!=='short')w.forEach(k=>arr[k].wrong=true);render();const f=$('#fb');f.className='feedback bad';
   f.textContent=w==='short'?'블록을 모두 놓아야 해요.':'빨간 테두리 블록의 위치를 다시 생각해 보세요.';
@@ -428,7 +442,7 @@ const MAN=[
  ['검산','동사는 하나? 단어 수? 〈보기〉 다 썼나?']];
 let mstep=0;
 const plainKo=t=>t.replace(/[\[\]{}]/g,'');
-function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery'?S0.items[gsel]:S0;const parts=st.parts||st.blocks;m.innerHTML='';
+function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery'?S0.items[gsel]:S0;const parts=core(st);m.innerHTML='';
   const h=document.createElement('h2');h.innerHTML='<span><small>막히면 꺼내 보기</small>문장 조립 설명서</span>';
   const x=document.createElement('button');x.className='btn';x.textContent='닫기';x.onclick=()=>{m.hidden=true};h.appendChild(x);m.appendChild(h);
   const ul=document.createElement('ol');ul.className='mlist';
@@ -438,7 +452,7 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   const d=document.createElement('div');d.className='mdemo';
   let ko=st.ko;
   if(mstep>=1)ko=ko.replace(st.kv,'§'+st.kv+'§');
-  let html=ko.replace(/\[(.+?)\]/,mstep>=4?'<span class="cap" data-lb="꾸밈 ▶">$1</span>':'$1');
+  let html=ko.replace(/\[(.+?)\]/,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
   html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');
   const k=document.createElement('div');k.className='ko2';k.innerHTML=html;d.appendChild(k);
   const V=parts.filter(p=>roleOf(p)==='V');
@@ -450,7 +464,7 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   if(mstep===3)d.appendChild(capRow(parts.filter(p=>roleOf(p)!=='M'),p=>p[0],true));
   if(mstep>=4)d.appendChild(capRow(parts,p=>p[0],true));
   if(mstep===5){const n=parts.map(p=>p[0]).join(' ').split(' ').length;const c=document.createElement('ul');c.className='chk';
-    c.innerHTML='<li>진짜 동사: <b>'+V.map(p=>p[0]).join(', ')+'</b> 하나뿐</li><li>단어 수: '+n+'단어'+(st.words?' (조건 '+st.words+'단어)':'')+'</li><li>꾸밈은 명사 바로 뒤에 붙었나</li>';d.appendChild(c)}
+    c.innerHTML='<li>진짜 동사: <b>'+V.map(p=>p[0]).join(', ')+'</b> 하나뿐'+(PAGE.checkLine?' · '+PAGE.checkLine:'')+'</li><li>단어 수: '+n+'단어'+(st.words?' (조건 '+st.words+'단어)':'')+'</li><li>꾸밈은 명사 바로 뒤에 붙었나</li>';d.appendChild(c)}
   m.appendChild(d);
   const nav=document.createElement('div');nav.className='mnav';
   const pv=document.createElement('button');pv.className='btn';pv.textContent='◀ 앞 줄';pv.disabled=mstep===0;pv.onclick=()=>{mstep--;manual()};
