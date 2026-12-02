@@ -288,8 +288,8 @@ const STEPS=[
     {k:'appos',ko:'어찌 된 일인지 {그녀는} [⟨우유가⟩ 지능을 ⟪높인다는⟫] 생각을 갖게 되었다.',kv:'되었다',src:'G1-2014-06-23',parts:[['Somehow','A'],['she','S'],['had developed','V'],['the idea','O'],['that milk improved one’s intellect','M']]},
     {k:'appos',ko:'{많은 사람들은} 여전히 [⟨운이⟩ 성공을 ⟪결정한다는⟫] 믿음을 갖고 있다.',kv:'있다',src:'LK',parts:[['Many people','S'],['still hold','V'],['the belief','O'],['that luck decides success','M']]},
     {k:'appos',ko:'{이 현상은} [⟨개인주의의 뿌리가⟩ 영국에 ⟪있다는⟫] 사실을 반영하는 것일 수 있다.',kv:'수 있다',src:'G2-2026-09-37',parts:[['This phenomenon','S'],['may reflect','V'],['the fact','O'],['that the roots of individualism are in England','M']]},
-    {k:'long',ko:'[이유와 논증의] 한 가지 {이점은} ⟨그것들이⟩ 겸손을 ⟪기를 수 있다는⟫ 것이다.',kv:'것이다',src:'G2-2022-09-37',parts:[['One benefit','S'],['of reasons and arguments','M'],['is','V'],['that they can foster humility','C']]},
-    {k:'long',ko:'[이것에 관한] 아이러니한 {점은} ⟨사람들이⟩ 거의 언제나 선택지를 더 ⟪원한다고⟫ ⟪말한다는⟫ 것이다.',kv:'것이다',src:'G2-2017-06-29',parts:[['The ironic thing','S'],['about this','M'],['is','V'],['that people nearly always say they want more choices','C']]},
+    {k:'long',ko:'[이유와 논증의]⦅3⦆ 한 가지 {이점은} ⟨그것들이⟩ 겸손을 ⟪기를 수 있다는⟫ 것이다.',kv:'것이다',src:'G2-2022-09-37',parts:[['One benefit','S'],['of reasons and arguments','M'],['is','V'],['that they can foster humility','C']]},
+    {k:'long',ko:'[이것에 관한]⦅2⦆ 아이러니한 {점은} ⟨사람들이⟩ 거의 언제나 선택지를 더 ⟪원한다고⟫ ⟪말한다는⟫ 것이다.',kv:'것이다',src:'G2-2017-06-29',parts:[['The ironic thing','S'],['about this','M'],['is','V'],['that people nearly always say they want more choices','C']]},
     {k:'long',ko:'한 가지 흥미로운 {사실은} 겨울잠을 ⟪자는⟫ ⟨동물들도⟩ 수면 시간이 ⟪있다는⟫ 것이다.',kv:'것이다',src:'G2-2024-09-39',parts:[['One curious fact','S'],['is','V'],['that animals that are hibernating also have periods of sleep','C']]},
     {k:'long',ko:'[⟨그것이⟩ 그렇게 ⟪보이는⟫] {이유는} ⟨태양이⟩ ⟪불타고 있기⟫ 때문이다.',kv:'때문이다',src:'G1-2016-03-35',parts:[['The reason','S'],['it looks that way','M'],['is','V'],['that the sun is on fire','C']]},
     {k:'long',ko:'{와이즈먼의 결론은} 어려움에 부딪혔을 때 ⟨\'운 나쁜\' 사람들이⟩ 덜 ⟪유연하다는⟫ 것이었다.',kv:'것이었다',src:'G2-2018-06-33',parts:[['Wiseman’s conclusion','S'],['was','V'],['that, when faced with a challenge, ‘unlucky’ people were less flexible','C']]},
@@ -362,7 +362,7 @@ const kvOne=(t,kv)=>{const i=t.lastIndexOf(kv);if(i<0)return kv;const pre=t.slic
   if(/^한/.test(kv)&&(m=pre.match(new RegExp(W+'야 $'))))return m[1]+'야 '+kv;return kv};
 const markKv=(t,kv)=>{if(!kv)return t;const k=kvFull(t,kv);const i=t.lastIndexOf(k);return i<0?t:t.slice(0,i)+'§'+k+'§'+t.slice(i+k.length)};
 const subHTML=(t,on)=>on?t.replace(/⟨(.+?)⟩/g,'<span class="ks">$1</span>').replace(/⟪(.+?)⟫/g,'<span class="kvs">$1</span>'):t.replace(/[⟨⟩⟪⟫]/g,'');
-const koHTML=(t,kv)=>subHTML(markKv(t,kv).replace(/§(.+?)§/,'<span class="kvb">$1</span>'),!!kv).replace(/\[(.+?)\]/g,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
+const koHTML=(t,kv)=>subHTML(markKv(t,kv).replace(/§(.+?)§/,'<span class="kvb">$1</span>'),!!kv).replace(/\[(.+?)\](?:⦅(\d)⦆)?/g,(m,a,k)=>'<span class="cap" data-lb="'+KOCAP+'"'+(k?' data-k="'+k+'"':'')+'>'+a+'</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
 const roleOf=p=>p[p.length-1];
 function capRow(parts,txt,labels,extraCls){const a=document.createElement('div');a.className='anatomy'+(extraCls?' '+extraCls:'');let i=0;
   while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb=CAPLB;
@@ -435,12 +435,19 @@ function bad(w,laneId){const arr=laneId==='lane-kans'?state.kans:state.ans;
   const l=document.getElementById(laneId);if(l){l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad')}}
 
 let mstyle='box';try{mstyle=localStorage.getItem('mstyle')||'box'}catch(e){}if(mstyle==='arrow')mstyle='box';
-function nounOf(cap){if(cap.closest('.ko-sent'))return cap.parentElement.querySelector('.knoun');return cap.previousElementSibling}
+/* 한국어: 꾸밈 상자 뒤 k개(기본 1) 말을 제자리에서 묶음(순서 안 바꿈). data-k=0이면 묶지 않음. 영어: 앞 블록 */
+function koFollow(cap){let k=+(cap.dataset.k||1);const out=[];let n=cap.nextSibling;
+  while(n&&k>0){if(n.nodeType===3){const t=n.textContent,re=/\s*\S+/g;let m,end=0;while(k>0&&(m=re.exec(t))){end=re.lastIndex;k--}
+      if(end&&end<t.length)n.splitText(end);out.push(n);n=n.nextSibling}
+    else{out.push(n);k--;n=n.nextSibling}}
+  return out}
+function nounOf(cap){if(cap.closest('.ko-sent,.ko2')){const f=koFollow(cap);return f.length?f:null}
+  if(cap.closest('.lane')&&!cap.closest('.lane.ok'))return null;return cap.previousElementSibling}
 function decorate(){document.body.classList.toggle('m-arrow',mstyle==='arrow');
   ['box','chunk'].forEach(k=>$('#ms-'+k).classList.toggle('on',mstyle===k));
   if(mstyle==='chunk'){work.querySelectorAll('.cap').forEach(cap=>{const n=nounOf(cap);if(!n)return;
-      const ko=!!cap.closest('.ko-sent');const w=document.createElement(ko?'span':'div');w.className='chunk';
-      const first=ko?cap:n;first.parentNode.insertBefore(w,first);if(ko){w.append(cap,n)}else{w.append(n,cap)}})}
+      const ko=Array.isArray(n);const w=document.createElement(ko?'span':'div');w.className='chunk';
+      const first=ko?cap:n;first.parentNode.insertBefore(w,first);if(ko){w.append(cap,...n)}else{w.append(n,cap)}})}
   requestAnimationFrame(drawArrows)}
 function drawArrows(){work.querySelectorAll('svg.arw').forEach(x=>x.remove());if(mstyle!=='arrow')return;
   work.querySelectorAll('.cap').forEach(cap=>{const n=nounOf(cap);if(!n)return;const host=cap.closest('.ko-sent,.lane,.anatomy');if(!host)return;
@@ -465,7 +472,7 @@ const MAN=[
  ['남은 단어 = 꾸밈','누구를 꾸미나? 그 명사 바로 뒤에 상자로 붙여라'],
  ['검산','동사는 하나? 단어 수? 〈보기〉 다 썼나?']];
 let mstep=0;
-const plainKo=t=>t.replace(/[\[\]{}⟨⟩⟪⟫]/g,'');
+const plainKo=t=>t.replace(/⦅\d⦆/g,'').replace(/[\[\]{}⟨⟩⟪⟫]/g,'');
 function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery'?S0.items[gsel]:S0;const parts=core(st);m.innerHTML='';
   const h=document.createElement('h2');h.innerHTML='<span><small>막히면 꺼내 보기</small>문장 조립 설명서</span>';
   const x=document.createElement('button');x.className='btn';x.textContent='닫기';x.onclick=()=>{m.hidden=true};h.appendChild(x);m.appendChild(h);
@@ -476,7 +483,7 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   const d=document.createElement('div');d.className='mdemo';
   let ko=st.ko;
   if(mstep>=1)ko=markKv(ko,st.kv);
-  let html=ko.replace(/\[(.+?)\]/g,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
+  let html=ko.replace(/⦅\d⦆/g,'').replace(/\[(.+?)\]/g,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
   html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');html=subHTML(html,mstep>=1);
   const k=document.createElement('div');k.className='ko2';k.innerHTML=html;d.appendChild(k);
   const V=parts.filter(p=>roleOf(p)==='V');

@@ -278,7 +278,7 @@ const STEPS=[
   {k:'push',ko:'{애슐리는} 학생들에게 우유를 잔이 넘치게 마시도록 권하곤 했다.',kv:'했다',src:'G1-2014-06-23',parts:[['Ashley','S'],['used to encourage','V'],['her students','O'],['to drink glass after glass of milk','C']]},
   {k:'push',ko:'{홈스는} 어른들이 30분 동안 기다리게 했다.',kv:'했다',src:'G2-2017-11-41',parts:[['Holmes','S'],['forced','V'],['the adults','O'],['to wait for thirty minutes','C']]},
   {k:'push',ko:'{이것은} 많은 회사가 어업 방식을 바꾸도록 만들었다.',kv:'만들었다',src:'G2-2013-03-33',parts:[['This','S'],['forced','V'],['many companies','O'],['to change their method of fishing','C']]},
-  {k:'cause',ko:'{[⟨네 수학 교수가⟩ ⟪게으르다고⟫] 남에게 말하는 것은} 그들이 ⟨네가⟩ ⟪게으르다고⟫ 추론하게 할 것이다.',kv:'할 것이다',src:'G2-2013-09-36',parts:[['Telling others that your math professor is lazy','S'],['will cause','V'],['them','O'],['to infer that you are lazy','C']]},
+  {k:'cause',ko:'{[⟨네 수학 교수가⟩ ⟪게으르다고⟫]⦅0⦆ 남에게 말하는 것은} 그들이 ⟨네가⟩ ⟪게으르다고⟫ 추론하게 할 것이다.',kv:'할 것이다',src:'G2-2013-09-36',parts:[['Telling others that your math professor is lazy','S'],['will cause','V'],['them','O'],['to infer that you are lazy','C']]},
   {k:'cause',ko:'이 기간 동안 {긴 시간의 고된 노동과 부실한 식사는} 그녀의 머리카락이 빠지게 했다.',kv:'했다',src:'G1-2020-11-26',parts:[['During this time','A'],['long hours of backbreaking labor and a poor diet','S'],['caused','V'],['her hair','O'],['to fall out','C']]},
   {k:'cause',ko:'[수동적인 학습법으로 강화된] {이 인지 편향은} 학습자들이 자신의 이해를 과대평가하게 만든다.',kv:'만든다',src:'G1-2026-03-32',parts:[['This cognitive bias','S'],['strengthened by passive study methods','M'],['leads','V'],['learners','O'],['to overestimate their understanding','C']]},
   {k:'ask',ko:'{그녀는} 그에게 짐을 싸라고 말했다.',kv:'말했다',src:'G2-2020-11-19',parts:[['She','S'],['told','V'],['him','O'],['to pack his bags','C']]},
@@ -307,7 +307,7 @@ const STEPS=[
   parts:[['The habit','S'],['of reading books multiple times','M'],['encourages','V'],['people','O'],['to engage with them emotionally','C']],
   cond:['동사 + 목적어 + to V 구조를 사용할 것','habit, read, multiple, encourage, engage, emotionally를 활용하되 필요하면 어형을 바꿀 것','them을 포함해 14단어로 쓸 것'],words:14,
   answers:['the habit of reading books multiple times encourages people to engage with them emotionally'],model:'The habit of reading books multiple times encourages people to engage with them emotionally.',
-  adv:{tag:'5칸 · 내신 실전 (실전반 심화: 동명사 주어 + make O 형용사 + 분사)',ko:'{[말과 함께] 몸짓을 하는 것은} [그 말에 담긴] 정보를 기억에 남게 만든다.',kv:'만든다',src:'G1-2026-06-38',
+  adv:{tag:'5칸 · 내신 실전 (실전반 심화: 동명사 주어 + make O 형용사 + 분사)',ko:'{[말과 함께]⦅3⦆ 몸짓을 하는 것은} [그 말에 담긴] 정보를 기억에 남게 만든다.',kv:'만든다',src:'G1-2026-06-38',
     bogi:['produce','gesture along with speech','make','the information','encode','in that speech','memorable'],
     cond:['동명사 주어로 시작할 것','make + 목적어 + 형용사 구조를 사용할 것','〈보기〉를 모두 한 번씩 사용하되, 필요하면 어형을 바꿀 것','13단어로 쓸 것'],words:13,
     answers:['producing gesture along with speech makes the information encoded in that speech memorable'],
@@ -364,7 +364,7 @@ const kvOne=(t,kv)=>{const i=t.lastIndexOf(kv);if(i<0)return kv;const pre=t.slic
   if(/^한/.test(kv)&&(m=pre.match(new RegExp(W+'야 $'))))return m[1]+'야 '+kv;return kv};
 const markKv=(t,kv)=>{if(!kv)return t;const k=kvFull(t,kv);const i=t.lastIndexOf(k);return i<0?t:t.slice(0,i)+'§'+k+'§'+t.slice(i+k.length)};
 const subHTML=(t,on)=>on?t.replace(/⟨(.+?)⟩/g,'<span class="ks">$1</span>').replace(/⟪(.+?)⟫/g,'<span class="kvs">$1</span>'):t.replace(/[⟨⟩⟪⟫]/g,'');
-const koHTML=(t,kv)=>subHTML(markKv(t,kv).replace(/§(.+?)§/,'<span class="kvb">$1</span>'),!!kv).replace(/\[(.+?)\]/g,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
+const koHTML=(t,kv)=>subHTML(markKv(t,kv).replace(/§(.+?)§/,'<span class="kvb">$1</span>'),!!kv).replace(/\[(.+?)\](?:⦅(\d)⦆)?/g,(m,a,k)=>'<span class="cap" data-lb="'+KOCAP+'"'+(k?' data-k="'+k+'"':'')+'>'+a+'</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
 const roleOf=p=>p[p.length-1];
 function capRow(parts,txt,labels,extraCls){const a=document.createElement('div');a.className='anatomy'+(extraCls?' '+extraCls:'');let i=0;
   while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb=CAPLB;
@@ -437,12 +437,19 @@ function bad(w,laneId){const arr=laneId==='lane-kans'?state.kans:state.ans;
   const l=document.getElementById(laneId);if(l){l.classList.remove('bad');void l.offsetWidth;l.classList.add('bad')}}
 
 let mstyle='box';try{mstyle=localStorage.getItem('mstyle')||'box'}catch(e){}if(mstyle==='arrow')mstyle='box';
-function nounOf(cap){if(cap.closest('.ko-sent'))return cap.parentElement.querySelector('.knoun');return cap.previousElementSibling}
+/* 한국어: 꾸밈 상자 뒤 k개(기본 1) 말을 제자리에서 묶음(순서 안 바꿈). data-k=0이면 묶지 않음. 영어: 앞 블록 */
+function koFollow(cap){let k=+(cap.dataset.k||1);const out=[];let n=cap.nextSibling;
+  while(n&&k>0){if(n.nodeType===3){const t=n.textContent,re=/\s*\S+/g;let m,end=0;while(k>0&&(m=re.exec(t))){end=re.lastIndex;k--}
+      if(end&&end<t.length)n.splitText(end);out.push(n);n=n.nextSibling}
+    else{out.push(n);k--;n=n.nextSibling}}
+  return out}
+function nounOf(cap){if(cap.closest('.ko-sent,.ko2')){const f=koFollow(cap);return f.length?f:null}
+  if(cap.closest('.lane')&&!cap.closest('.lane.ok'))return null;return cap.previousElementSibling}
 function decorate(){document.body.classList.toggle('m-arrow',mstyle==='arrow');
   ['box','chunk'].forEach(k=>$('#ms-'+k).classList.toggle('on',mstyle===k));
   if(mstyle==='chunk'){work.querySelectorAll('.cap').forEach(cap=>{const n=nounOf(cap);if(!n)return;
-      const ko=!!cap.closest('.ko-sent');const w=document.createElement(ko?'span':'div');w.className='chunk';
-      const first=ko?cap:n;first.parentNode.insertBefore(w,first);if(ko){w.append(cap,n)}else{w.append(n,cap)}})}
+      const ko=Array.isArray(n);const w=document.createElement(ko?'span':'div');w.className='chunk';
+      const first=ko?cap:n;first.parentNode.insertBefore(w,first);if(ko){w.append(cap,...n)}else{w.append(n,cap)}})}
   requestAnimationFrame(drawArrows)}
 function drawArrows(){work.querySelectorAll('svg.arw').forEach(x=>x.remove());if(mstyle!=='arrow')return;
   work.querySelectorAll('.cap').forEach(cap=>{const n=nounOf(cap);if(!n)return;const host=cap.closest('.ko-sent,.lane,.anatomy');if(!host)return;
@@ -467,7 +474,7 @@ const MAN=[
  ['남은 단어 = 꾸밈','누구를 꾸미나? 그 명사 바로 뒤에 상자로 붙여라'],
  ['검산','동사는 하나? 단어 수? 〈보기〉 다 썼나?']];
 let mstep=0;
-const plainKo=t=>t.replace(/[\[\]{}⟨⟩⟪⟫]/g,'');
+const plainKo=t=>t.replace(/⦅\d⦆/g,'').replace(/[\[\]{}⟨⟩⟪⟫]/g,'');
 function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery'?S0.items[gsel]:S0;const parts=core(st);m.innerHTML='';
   const h=document.createElement('h2');h.innerHTML='<span><small>막히면 꺼내 보기</small>문장 조립 설명서</span>';
   const x=document.createElement('button');x.className='btn';x.textContent='닫기';x.onclick=()=>{m.hidden=true};h.appendChild(x);m.appendChild(h);
@@ -478,7 +485,7 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   const d=document.createElement('div');d.className='mdemo';
   let ko=st.ko;
   if(mstep>=1)ko=markKv(ko,st.kv);
-  let html=ko.replace(/\[(.+?)\]/g,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
+  let html=ko.replace(/⦅\d⦆/g,'').replace(/\[(.+?)\]/g,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
   html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');html=subHTML(html,mstep>=1);
   const k=document.createElement('div');k.className='ko2';k.innerHTML=html;d.appendChild(k);
   const V=parts.filter(p=>roleOf(p)==='V');
