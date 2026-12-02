@@ -128,6 +128,11 @@ h1 em{font-style:normal;color:var(--orange)}
   .s1 .rounds,.s2 .rounds{grid-template-columns:1fr}
   .eng{display:none}
 }
+.top{position:relative;border-bottom:0}
+.top::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;bottom:0;top:-200px;background:#fff}
+.page{position:relative;z-index:0}
+.eng{color:#14213D}.eng span{color:#8A93A6}
+.bi{padding-left:0;padding-right:0}
 </style>
 </head>
 <body>
@@ -172,7 +177,7 @@ h1 em{font-style:normal;color:var(--orange)}
 
 /* 7주 구성 (주소가 있는 포인트만 수업 화면이 있음) */
 const S1=[
-  {no:1,theme:'주어와 동사',pts:[['긴 주어 +|동사 수일치'],['동명사·to부정사|주어'],['수동태']]},
+  {no:1,theme:'주어와 동사',pts:[['긴 주어 +|동사 수일치','block-writing/subject-verb.html'],['동명사·to부정사|주어'],['수동태']]},
   {no:2,theme:'동사 뒤 자리',pts:[['5형식 O + to V'],['사역·지각동사|+ O + 원형'],['가주어 it']]},
   {no:3,theme:'명사 꾸미기',pts:[['분사 후치수식','block-writing/participle.html'],['주격|관계대명사'],['목적격|관계대명사']]},
   {no:4,theme:'절 넣기',pts:[['명사절 that'],['관계대명사|what'],['간접의문문']]},
