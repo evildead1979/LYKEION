@@ -10,7 +10,7 @@
   --accent:#14213d; --accent-ink:#ffffff; --ok:#0e8a5f; --bad:#d1372b; --brand-red:#d1372b; --logo-bg:transparent; --hi:#fca311;
   /* 성분 색표: 종류는 유지, 톤만 팔레트에 맞춤 */
   --S:#2e56c8; --S-bg:#e3eafb;
-  --V:#d1372b; --V-bg:#fbe4e1;
+  --V:#d1527a; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#d1372b; --Xr-bg:#fbe4e1; /* 동사 = GR DRILL 핑크 형광 #FBD3DC(2026-12-03) */
   --O:#0e8a7a; --O-bg:#d9f3ef;
   --C:#c27400; --C-bg:#ffefd2;
   --M:#7446c9; --M-bg:#efe7fb;
@@ -20,12 +20,12 @@
 :root,:root[data-theme="light"],:root[data-theme="dark"]{
   --bg:#14213d; --panel:#14213d; --fg:#ededed; --muted:#a3abbd; --line:#34507f; --slot:#1c2c4f;
   --accent:#fca311; --accent-ink:#14213d; --ok:#4fd1a0; --bad:#ff7a6e; --brand-red:#ff6a5c; --logo-bg:#ffffff; --hi:#fca311;
-  --S:#8fadff; --S-bg:#1f3570; --V:#ff7a6e; --V-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
+  --S:#8fadff; --S-bg:#1f3570; --V:#FBD3DC; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#ff7a6e; --Xr-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
   --C:#fcb43a; --C-bg:#3f2d0c; --M:#c3a5ff; --M-bg:#33255e; color-scheme:dark}
 :root[data-theme="dark"]{
   --bg:#14213d; --panel:#14213d; --fg:#ededed; --muted:#a3abbd; --line:#34507f; --slot:#1c2c4f;
   --accent:#fca311; --accent-ink:#14213d; --ok:#4fd1a0; --bad:#ff7a6e; --brand-red:#ff6a5c; --logo-bg:#ffffff; --hi:#fca311;
-  --S:#8fadff; --S-bg:#1f3570; --V:#ff7a6e; --V-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
+  --S:#8fadff; --S-bg:#1f3570; --V:#FBD3DC; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#ff7a6e; --Xr-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
   --C:#fcb43a; --C-bg:#3f2d0c; --M:#c3a5ff; --M-bg:#33255e; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--ko);font-size:18px;
@@ -82,10 +82,10 @@ main{overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:
 .blk .k{font:500 15px var(--ko);opacity:.85}
 .blk.kochip{font-family:var(--ko)}
 .blk.wrong{outline:3px solid var(--bad);outline-offset:2px}
-.r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V);background:var(--V-bg)}
+.r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V-ink);background:var(--V-bg)}
 .r-O{color:var(--O);background:var(--O-bg)}.r-C{color:var(--C);background:var(--C-bg)}.r-M{color:var(--M);background:var(--M-bg)}
 .r-N{color:var(--fg);background:var(--slot)}
-.r-X{color:var(--V);background:var(--V-bg)}.r-A{color:var(--muted);background:var(--slot)}
+.r-X{color:var(--Xr);background:var(--Xr-bg)}.r-A{color:var(--muted);background:var(--slot)}
 :root{--A:#a3abbd;--X:#ff7a6e;--T:#8fadff;--P:#a3abbd}
 .r-P,.r-B{color:var(--muted);background:var(--slot)}:root{--B:#a3abbd}
 .r-T{color:var(--S);background:transparent;border:0!important;border-bottom:6px dashed var(--S)!important;border-radius:0}
@@ -127,6 +127,11 @@ footer .grp{display:flex;flex-wrap:wrap;gap:10px}
 .ko-sent .cap::before,.ko2 .cap::before{left:auto;right:8px;top:-20px}
 /* 주어 표시 = 파란 글자 + 굵은 파란 밑줄 (한국어·영어 공통) */
 .knoun{color:var(--S);border-bottom:6px solid var(--S);padding:0 2px}
+/* 종속절 주어·동사 = 얇은 밑줄(주절의 1/5) + 연한 색 */
+.ks{color:color-mix(in srgb,var(--S) 62%,var(--bg));border-bottom:1.2px solid currentColor;padding:0 1px}
+.kvs{color:color-mix(in srgb,var(--V) 62%,var(--bg));border-bottom:1.2px solid currentColor;padding:0 1px}
+/* 한글 주절 동사 = GR DRILL 핑크 형광 상자 (기초반 모든 칸, 실전반 1~3칸·패턴 모음) */
+.kvb{color:var(--V-ink);background:var(--V-bg);border-radius:6px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .blk.r-S,.w.r-S{background:transparent;border:0;border-bottom:6px solid var(--S);border-radius:0;color:var(--S)}
 .blk.r-S.wrong{outline-offset:4px}
 /* 꾸밈 표시 방식 B: 화살표 */
@@ -164,7 +169,7 @@ svg.arw polygon{fill:var(--M)}
 .gcard.sel{border-color:var(--fg)}
 .gcard .gk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .gcard .ko2{font-size:20px;font-weight:700;line-height:2.1}
-.gtrap{font:700 13px var(--ko);padding:1px 10px;border-radius:999px;border:1.5px solid var(--V);color:var(--V);white-space:nowrap}
+.gtrap{font:700 13px var(--ko);padding:1px 10px;border-radius:999px;border:1.5px solid var(--Xr);color:var(--Xr);white-space:nowrap}
 .gtag{min-width:118px;text-align:center;box-sizing:border-box;font:700 13px var(--ko);padding:2px 10px;border-radius:999px;background:var(--M-bg);color:var(--M);white-space:nowrap}
 .gcard .anatomy{padding-top:10px}
 .gcard .anatomy .w,.gcard .anatomy .cap .w{font-size:clamp(16px,1.5vw,22px);padding:4px 8px}
@@ -189,7 +194,7 @@ svg.arw polygon{fill:var(--M)}
 .mlist li.past .n{border-color:var(--fg)}
 .mdemo{border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:120px}
 .mdemo .ko2{font-size:22px;font-weight:700;line-height:2}
-.kverb{color:var(--V);border:2px solid var(--V);border-radius:8px;padding:0 6px}
+.kverb{color:var(--V-ink);background:var(--V-bg);border-radius:8px;padding:0 6px}
 .mdemo .anatomy .w,.mdemo .anatomy .cap .w{font-size:22px}
 .mrule{background:var(--fg);color:var(--panel);border-radius:10px;padding:10px 14px;font-weight:700;font-size:17px}
 .mrule em{font-style:normal;color:var(--hi)}
@@ -264,28 +269,28 @@ const STEPS=[
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · to V 동사 vs -ing 동사',what:'카드를 누르면 영어가 열립니다. 앞 동사와 목적어 형태를 함께 보세요.',type:'gallery',
   tabs:[['all','전체'],['toV','to V를 고르는 동사'],['ing','-ing를 고르는 동사']],
   items:[
-  {k:'toV',ko:'인류학자인 {케일럽 에버렛은} 이 소리가 어디에서 나타나는지 지도로 그려 보기로 했다.',kv:'했다',src:'G1-2014-09-40',parts:[['Caleb Everett','S'],['an anthropologist','M'],['decided','V'],['to map where this sound occurs','O']]},
+  {k:'toV',ko:'인류학자인 {케일럽 에버렛은} ⟨이 소리가⟩ 어디에서 ⟪나타나는지⟫ 지도로 그려 보기로 했다.',kv:'했다',src:'G1-2014-09-40',parts:[['Caleb Everett','S'],['an anthropologist','M'],['decided','V'],['to map where this sound occurs','O']]},
   {k:'toV',ko:'그래서 {젊은 나무꾼은} 다음 날 더 열심히 일하기로 결심했다.',kv:'결심했다',src:'G2-2018-09-43',parts:[['So','A'],['the young woodcutter','S'],['decided','V'],['to work harder','O'],['the next day','A']]},
   {k:'toV',ko:'{그는} 스트레스 관리에 힘쓰기로 결심했다.',kv:'결심했다',src:'G1-2012-06-24',parts:[['He','S'],['decided','V'],['to work on stress management','O']]},
   {k:'toV',ko:'{의사들은} 마침내 이것을 시도해 보는 데 동의했다.',kv:'동의했다',src:'G2-2017-06-37',parts:[['The doctors','S'],['finally agreed','V'],['to try this','O']]},
   {k:'toV',ko:'하지만 곧 {그녀는} 그 여자를 돕기로 했다.',kv:'했다',src:'G2-2025-06-43',parts:[['But soon','A'],['she','S'],['chose','V'],['to assist the woman','O']]},
   {k:'toV',ko:'{그녀는} 34번가와 5번가 모퉁이에서 오전 11시 30분에 그녀를 태우겠다고 제안했다.',kv:'제안했다',src:'G1-2015-06-26',parts:[['She','S'],['offered','V'],['to pick her up','O'],['on the corner of 34th Street and Fifth Avenue at 11:30 a.m.','A']]},
   {k:'ing',ko:'{그의 형 로버트는} 사이먼의 이메일에서 틀린 점을 지적하는 것을 즐겼다.',kv:'즐겼다',src:'G1-2013-09-26',parts:[['His brother','S'],['Robert','M'],['enjoyed','V'],['pointing out the errors in Simon’s emails','O']]},
-  {k:'ing',ko:'하지만 {그는} 그것을 잡을 때까지 계속 시도했다.',kv:'시도했다',src:'G1-2014-06-30',parts:[['But','A'],['he','S'],['kept','V'],['trying','O'],['until he caught it','A']]},
+  {k:'ing',ko:'하지만 {그는} 그것을 ⟪잡을⟫ 때까지 계속 시도했다.',kv:'시도했다',src:'G1-2014-06-30',parts:[['But','A'],['he','S'],['kept','V'],['trying','O'],['until he caught it','A']]},
   {k:'ing',ko:'따라서 {심리학자들은} 자기 실험과 일반 실험을 모두 해 보는 것을 고려해야 한다.',kv:'고려해야 한다',src:'G2-2026-03-40',parts:[['Thus','A'],['psychologists','S'],['should consider','V'],['doing both self-experiments and conventional ones','O']]},
   {k:'ing',ko:'{그녀는} 더 작은 도시로 이사하는 것을 고려했다.',kv:'고려했다',src:'LK',parts:[['She','S'],['considered','V'],['moving to a smaller city','O']]},
   {k:'ing',ko:'{그들은} 함께 공 패스하는 것을 연습했다.',kv:'연습했다',src:'G2-2025-03-43',parts:[['They','S'],['practiced','V'],['passing the ball together','O']]},
   {k:'ing',ko:'{대부분의 학생들은} 수업 중에 질문하는 것을 피한다.',kv:'피한다',src:'LK',parts:[['Most students','S'],['avoid','V'],['asking questions','O'],['in class','A']]}],
   adv:{tag:'패턴 모음 (실전반) · 둘 다 되지만 뜻이 갈리는 동사',tabs:[['all','전체'],['stop','stop'],['rem','remember · forget · regret'],['try','try']],items:[
-    {k:'stop',ko:'{브라이언은} 곰이 돌아와 언제든 자기를 공격할 수 있다는 생각에 떨림을 멈출 수 없었다.',kv:'없었다',src:'G2-2017-09-20',parts:[['Brian','S'],['couldn’t stop','V'],['shivering','O'],['thinking that the bear could return and attack him anytime','A']]},
-    {k:'stop',ko:'그들이 사라진 뒤 {칼바리아 나무는} 곧 싹을 틔우는 것을 멈췄다.',kv:'멈췄다',src:'G2-2012-03-26',parts:[['After they disappeared','A'],['the Calvaria Tree','S'],['soon stopped','V'],['sprouting seeds','O']]},
+    {k:'stop',ko:'{브라이언은} ⟨곰이⟩ ⟪돌아와⟫ 언제든 자기를 ⟪공격할 수 있다는⟫ 생각에 떨림을 멈출 수 없었다.',kv:'없었다',src:'G2-2017-09-20',parts:[['Brian','S'],['couldn’t stop','V'],['shivering','O'],['thinking that the bear could return and attack him anytime','A']]},
+    {k:'stop',ko:'⟨그들이⟩ ⟪사라진⟫ 뒤 {칼바리아 나무는} 곧 싹을 틔우는 것을 멈췄다.',kv:'멈췄다',src:'G2-2012-03-26',parts:[['After they disappeared','A'],['the Calvaria Tree','S'],['soon stopped','V'],['sprouting seeds','O']]},
     {k:'stop',ko:'{그녀는} 내내 우는 것을 멈출 수 없었다.',kv:'없었다',src:'G1-2012-03-43',parts:[['She','S'],['could not stop','V'],['crying','O'],['all the time','A']]},
     {k:'stop',trap:true,ko:'{그는} 지도를 보려고 멈춰 섰다.',kv:'멈춰 섰다',src:'LK',parts:[['He','S'],['stopped','V'],['to look at the map','A']]},
-    {k:'rem',ko:'{나는} 한 개인이 퍼뜨린 소문에 관해 읽었던 것을 기억한다.',kv:'기억한다',src:'G1-2012-06-37',parts:[['I','S'],['remember','V'],['reading about a rumor','O'],['that was passed along by an individual','M']]},
+    {k:'rem',ko:'{나는} 한 개인이 ⟪퍼뜨린⟫ 소문에 관해 읽었던 것을 기억한다.',kv:'기억한다',src:'G1-2012-06-37',parts:[['I','S'],['remember','V'],['reading about a rumor','O'],['that was passed along by an individual','M']]},
     {k:'rem',ko:'{나는} 그녀를 처음 만났던 것을 아직도 기억한다.',kv:'기억한다',src:'LK',parts:[['I','S'],['still remember','V'],['meeting her','O'],['for the first time','A']]},
     {k:'rem',ko:'{그는} 어젯밤 문을 잠그는 것을 잊었다.',kv:'잊었다',src:'LK',parts:[['He','S'],['forgot','V'],['to lock the door','O'],['last night','A']]},
     {k:'rem',ko:'{그는} 노인의 자전거를 고쳐 준 것을 후회했다.',kv:'후회했다',src:'G1-2018-11-43',parts:[['He','S'],['regretted','V'],['fixing up the old man’s bicycle','O']]},
-    {k:'rem',ko:'{저희는} 센터 재개관이 늦어질 수밖에 없음을 알려 드리게 되어 유감입니다.',kv:'유감입니다',src:'G1-2026-03-18',parts:[['We','S'],['regret','V'],['to inform you','O'],['that the center’s reopening must be delayed','M']]},
+    {k:'rem',ko:'{저희는} ⟨센터 재개관이⟩ ⟪늦어질 수밖에 없음을⟫ 알려 드리게 되어 유감입니다.',kv:'유감입니다',src:'G1-2026-03-18',parts:[['We','S'],['regret','V'],['to inform you','O'],['that the center’s reopening must be delayed','M']]},
     {k:'try',ko:'{루카스는} 그녀를 설득해 보았지만, 그녀는 그의 말을 들을 수 없었다.',kv:'보았지만',src:'G2-2017-06-20',parts:[['Lucas','S'],['tried','V'],['reasoning with her','O'],['but she couldn’t hear him','A']]},
     {k:'try',ko:'{그는} 머리들의 물결 속에서 아버지를 찾으려 애썼지만 찾을 수 없었다.',kv:'애썼지만',src:'G2-2016-06-19',parts:[['He','S'],['tried','V'],['to locate his father among the sea of heads','O'],['but he couldn’t','A']]},
     {k:'try',ko:'마침내 {나는} 집에 도착해 초인종에 손을 뻗으려 애썼다.',kv:'애썼다',src:'G2-2017-03-19',parts:[['At last','A'],['I','S'],['got home and tried','V'],['to reach the bell','O']]}],
@@ -299,7 +304,7 @@ const STEPS=[
   parts:[['After carefully considering the opportunity','A'],['I','S'],['decided','V'],['to turn it down','O']],
   cond:['전치사 after 뒤에 동명사를 쓸 것','decide 뒤 목적어 형태에 주의할 것','carefully, consider, opportunity, decide, turn down을 활용하여 11단어로 쓸 것'],words:11,
   answers:['after carefully considering the opportunity i decided to turn it down','after carefully considering the opportunity, i decided to turn it down'],model:'After carefully considering the opportunity, I decided to turn it down.',
-  adv:{tag:'5칸 · 내신 실전 (실전반 심화: want to V + avoid -ing)',ko:'{너는} 불편해지는 것을 피하고 싶어서 성공을 적극적으로 차단하고 있는 것이다.',kv:'것이다',src:'G1-2021-06-20',
+  adv:{tag:'5칸 · 내신 실전 (실전반 심화: want to V + avoid -ing)',ko:'{너는} 불편해지는 것을 ⟪피하고 싶어서⟫ 성공을 적극적으로 차단하고 있는 것이다.',kv:'것이다',src:'G1-2021-06-20',
     bogi:['you','be','actively','shut out','success','because','want','avoid','be uncomfortable'],
     cond:['현재진행형을 쓸 것','want와 avoid 뒤 목적어 형태에 주의할 것','〈보기〉를 모두 사용하되 you는 두 번 쓰고, 필요하면 어형을 바꿀 것','13단어로 쓸 것'],words:13,
     answers:['you are actively shutting out success because you want to avoid being uncomfortable'],
@@ -347,7 +352,16 @@ function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElem
   const pool=document.createElement('div');pool.className='pool';
   state[poolKey].forEach((it,k)=>{const b=isKo?koEl(it):blockEl(it,showKo);b.onclick=()=>{state[poolKey].splice(k,1);state[ansKey].push(it);clearWrong();render()};pool.appendChild(b)});
   wrap.append(ll,lane,pool);return wrap}
-const koHTML=t=>t.replace(/\[(.+?)\]/,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
+const kvFull=(t,kv)=>{const r=kvOne(t,kv);return r===kv?kv:kvFull(t,r)};
+const kvOne=(t,kv)=>{const i=t.lastIndexOf(kv);if(i<0)return kv;const pre=t.slice(0,i);let m;const W='([^\\s\\[\\]{}]+)';
+  if(/^(있|없)/.test(kv)&&(m=pre.match(new RegExp(W+' (수도?|적이) $'))))return m[1]+' '+m[2]+' '+kv;
+  if(/^(않|못)/.test(kv)&&(m=pre.match(new RegExp(W+'(지는?) $'))))return m[1]+m[2]+' '+kv;
+  if(/^있/.test(kv)&&(m=pre.match(new RegExp(W+'([고어아여려]) $'))))return m[1]+m[2]+' '+kv;
+  if(/^되/.test(kv)&&(m=pre.match(new RegExp(W+'게 $'))))return m[1]+'게 '+kv;
+  if(/^한/.test(kv)&&(m=pre.match(new RegExp(W+'야 $'))))return m[1]+'야 '+kv;return kv};
+const markKv=(t,kv)=>{if(!kv)return t;const k=kvFull(t,kv);const i=t.lastIndexOf(k);return i<0?t:t.slice(0,i)+'§'+k+'§'+t.slice(i+k.length)};
+const subHTML=(t,on)=>on?t.replace(/⟨(.+?)⟩/g,'<span class="ks">$1</span>').replace(/⟪(.+?)⟫/g,'<span class="kvs">$1</span>'):t.replace(/[⟨⟩⟪⟫]/g,'');
+const koHTML=(t,kv)=>subHTML(markKv(t,kv).replace(/§(.+?)§/,'<span class="kvb">$1</span>'),!!kv).replace(/\[(.+?)\]/g,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
 const roleOf=p=>p[p.length-1];
 function capRow(parts,txt,labels,extraCls){const a=document.createElement('div');a.className='anatomy'+(extraCls?' '+extraCls:'');let i=0;
   while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb=CAPLB;
@@ -368,7 +382,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
 
 function render(){stairs();const st=cs();work.innerHTML='';
   const t=document.createElement('div');t.className='task';t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+st.what+'</span>';
-  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
+  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(st.type==='blocks'||level==='basic')?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
   if(st.type==='blocks'){work.appendChild(lanes('pool','ans',st.showKo,false,'ok'))}
   if(st.type==='reorder'){work.appendChild(lanes('kpool','kans',false,true,'koOk'));
@@ -379,7 +393,7 @@ function render(){stairs();const st=cs();work.innerHTML='';
     work.appendChild(tabs);const grid=document.createElement('div');grid.className='ggrid';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
       const tag=(PAGE.tagMap||{})[it.k]||it.k;
-      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
+      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko,it.kv)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
       c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
@@ -447,7 +461,7 @@ const MAN=[
  ['남은 단어 = 꾸밈','누구를 꾸미나? 그 명사 바로 뒤에 상자로 붙여라'],
  ['검산','동사는 하나? 단어 수? 〈보기〉 다 썼나?']];
 let mstep=0;
-const plainKo=t=>t.replace(/[\[\]{}]/g,'');
+const plainKo=t=>t.replace(/[\[\]{}⟨⟩⟪⟫]/g,'');
 function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery'?S0.items[gsel]:S0;const parts=core(st);m.innerHTML='';
   const h=document.createElement('h2');h.innerHTML='<span><small>막히면 꺼내 보기</small>문장 조립 설명서</span>';
   const x=document.createElement('button');x.className='btn';x.textContent='닫기';x.onclick=()=>{m.hidden=true};h.appendChild(x);m.appendChild(h);
@@ -457,9 +471,9 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   m.appendChild(ul);
   const d=document.createElement('div');d.className='mdemo';
   let ko=st.ko;
-  if(mstep>=1)ko=ko.replace(st.kv,'§'+st.kv+'§');
-  let html=ko.replace(/\[(.+?)\]/,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
-  html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');
+  if(mstep>=1)ko=markKv(ko,st.kv);
+  let html=ko.replace(/\[(.+?)\]/g,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
+  html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');html=subHTML(html,mstep>=1);
   const k=document.createElement('div');k.className='ko2';k.innerHTML=html;d.appendChild(k);
   const V=parts.filter(p=>roleOf(p)==='V');
   if(mstep===0){const c=document.createElement('ul');c.className='chk';

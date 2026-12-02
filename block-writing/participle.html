@@ -10,7 +10,7 @@
   --accent:#14213d; --accent-ink:#ffffff; --ok:#0e8a5f; --bad:#d1372b; --brand-red:#d1372b; --logo-bg:transparent; --hi:#fca311;
   /* 성분 색표: 종류는 유지, 톤만 팔레트에 맞춤 */
   --S:#2e56c8; --S-bg:#e3eafb;
-  --V:#d1372b; --V-bg:#fbe4e1;
+  --V:#d1527a; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#d1372b; --Xr-bg:#fbe4e1; /* 동사 = GR DRILL 핑크 형광 #FBD3DC(2026-12-03) */
   --O:#0e8a7a; --O-bg:#d9f3ef;
   --C:#c27400; --C-bg:#ffefd2;
   --M:#7446c9; --M-bg:#efe7fb;
@@ -20,12 +20,12 @@
 :root,:root[data-theme="light"],:root[data-theme="dark"]{
   --bg:#14213d; --panel:#14213d; --fg:#ededed; --muted:#a3abbd; --line:#34507f; --slot:#1c2c4f;
   --accent:#fca311; --accent-ink:#14213d; --ok:#4fd1a0; --bad:#ff7a6e; --brand-red:#ff6a5c; --logo-bg:#ffffff; --hi:#fca311;
-  --S:#8fadff; --S-bg:#1f3570; --V:#ff7a6e; --V-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
+  --S:#8fadff; --S-bg:#1f3570; --V:#FBD3DC; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#ff7a6e; --Xr-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
   --C:#fcb43a; --C-bg:#3f2d0c; --M:#c3a5ff; --M-bg:#33255e; color-scheme:dark}
 :root[data-theme="dark"]{
   --bg:#14213d; --panel:#14213d; --fg:#ededed; --muted:#a3abbd; --line:#34507f; --slot:#1c2c4f;
   --accent:#fca311; --accent-ink:#14213d; --ok:#4fd1a0; --bad:#ff7a6e; --brand-red:#ff6a5c; --logo-bg:#ffffff; --hi:#fca311;
-  --S:#8fadff; --S-bg:#1f3570; --V:#ff7a6e; --V-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
+  --S:#8fadff; --S-bg:#1f3570; --V:#FBD3DC; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#ff7a6e; --Xr-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
   --C:#fcb43a; --C-bg:#3f2d0c; --M:#c3a5ff; --M-bg:#33255e; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--ko);font-size:18px;
@@ -82,10 +82,10 @@ main{overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:
 .blk .k{font:500 15px var(--ko);opacity:.85}
 .blk.kochip{font-family:var(--ko)}
 .blk.wrong{outline:3px solid var(--bad);outline-offset:2px}
-.r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V);background:var(--V-bg)}
+.r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V-ink);background:var(--V-bg)}
 .r-O{color:var(--O);background:var(--O-bg)}.r-C{color:var(--C);background:var(--C-bg)}.r-M{color:var(--M);background:var(--M-bg)}
 .r-N{color:var(--fg);background:var(--slot)}
-.r-X{color:var(--V);background:var(--V-bg)}.r-A{color:var(--muted);background:var(--slot)}
+.r-X{color:var(--Xr);background:var(--Xr-bg)}.r-A{color:var(--muted);background:var(--slot)}
 :root{--A:#a3abbd;--X:#ff7a6e;--T:#8fadff;--P:#a3abbd}
 .r-P,.r-B{color:var(--muted);background:var(--slot)}:root{--B:#a3abbd}
 .r-T{color:var(--S);background:transparent;border:0!important;border-bottom:6px dashed var(--S)!important;border-radius:0}
@@ -127,6 +127,11 @@ footer .grp{display:flex;flex-wrap:wrap;gap:10px}
 .ko-sent .cap::before,.ko2 .cap::before{left:auto;right:8px;top:-20px}
 /* 주어 표시 = 파란 글자 + 굵은 파란 밑줄 (한국어·영어 공통) */
 .knoun{color:var(--S);border-bottom:6px solid var(--S);padding:0 2px}
+/* 종속절 주어·동사 = 얇은 밑줄(주절의 1/5) + 연한 색 */
+.ks{color:color-mix(in srgb,var(--S) 62%,var(--bg));border-bottom:1.2px solid currentColor;padding:0 1px}
+.kvs{color:color-mix(in srgb,var(--V) 62%,var(--bg));border-bottom:1.2px solid currentColor;padding:0 1px}
+/* 한글 주절 동사 = GR DRILL 핑크 형광 상자 (기초반 모든 칸, 실전반 1~3칸·패턴 모음) */
+.kvb{color:var(--V-ink);background:var(--V-bg);border-radius:6px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .blk.r-S,.w.r-S{background:transparent;border:0;border-bottom:6px solid var(--S);border-radius:0;color:var(--S)}
 .blk.r-S.wrong{outline-offset:4px}
 /* 꾸밈 표시 방식 B: 화살표 */
@@ -164,7 +169,7 @@ svg.arw polygon{fill:var(--M)}
 .gcard.sel{border-color:var(--fg)}
 .gcard .gk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .gcard .ko2{font-size:20px;font-weight:700;line-height:2.1}
-.gtrap{font:700 13px var(--ko);padding:1px 10px;border-radius:999px;border:1.5px solid var(--V);color:var(--V);white-space:nowrap}
+.gtrap{font:700 13px var(--ko);padding:1px 10px;border-radius:999px;border:1.5px solid var(--Xr);color:var(--Xr);white-space:nowrap}
 .gtag{min-width:118px;text-align:center;box-sizing:border-box;font:700 13px var(--ko);padding:2px 10px;border-radius:999px;background:var(--M-bg);color:var(--M);white-space:nowrap}
 .gcard .anatomy{padding-top:10px}
 .gcard .anatomy .w,.gcard .anatomy .cap .w{font-size:clamp(16px,1.5vw,22px);padding:4px 8px}
@@ -189,7 +194,7 @@ svg.arw polygon{fill:var(--M)}
 .mlist li.past .n{border-color:var(--fg)}
 .mdemo{border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:120px}
 .mdemo .ko2{font-size:22px;font-weight:700;line-height:2}
-.kverb{color:var(--V);border:2px solid var(--V);border-radius:8px;padding:0 6px}
+.kverb{color:var(--V-ink);background:var(--V-bg);border-radius:8px;padding:0 6px}
 .mdemo .anatomy .w,.mdemo .anatomy .cap .w{font-size:22px}
 .mrule{background:var(--fg);color:var(--panel);border-radius:10px;padding:10px 14px;font-weight:700;font-size:17px}
 .mrule em{font-style:normal;color:var(--hi)}
@@ -341,7 +346,16 @@ function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElem
   const pool=document.createElement('div');pool.className='pool';
   state[poolKey].forEach((it,k)=>{const b=isKo?koEl(it):blockEl(it,showKo);b.onclick=()=>{state[poolKey].splice(k,1);state[ansKey].push(it);clearWrong();render()};pool.appendChild(b)});
   wrap.append(ll,lane,pool);return wrap}
-const koHTML=t=>t.replace(/\[(.+?)\]/,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
+const kvFull=(t,kv)=>{const r=kvOne(t,kv);return r===kv?kv:kvFull(t,r)};
+const kvOne=(t,kv)=>{const i=t.lastIndexOf(kv);if(i<0)return kv;const pre=t.slice(0,i);let m;const W='([^\\s\\[\\]{}]+)';
+  if(/^(있|없)/.test(kv)&&(m=pre.match(new RegExp(W+' (수도?|적이) $'))))return m[1]+' '+m[2]+' '+kv;
+  if(/^(않|못)/.test(kv)&&(m=pre.match(new RegExp(W+'(지는?) $'))))return m[1]+m[2]+' '+kv;
+  if(/^있/.test(kv)&&(m=pre.match(new RegExp(W+'([고어아여려]) $'))))return m[1]+m[2]+' '+kv;
+  if(/^되/.test(kv)&&(m=pre.match(new RegExp(W+'게 $'))))return m[1]+'게 '+kv;
+  if(/^한/.test(kv)&&(m=pre.match(new RegExp(W+'야 $'))))return m[1]+'야 '+kv;return kv};
+const markKv=(t,kv)=>{if(!kv)return t;const k=kvFull(t,kv);const i=t.lastIndexOf(k);return i<0?t:t.slice(0,i)+'§'+k+'§'+t.slice(i+k.length)};
+const subHTML=(t,on)=>on?t.replace(/⟨(.+?)⟩/g,'<span class="ks">$1</span>').replace(/⟪(.+?)⟫/g,'<span class="kvs">$1</span>'):t.replace(/[⟨⟩⟪⟫]/g,'');
+const koHTML=(t,kv)=>subHTML(markKv(t,kv).replace(/§(.+?)§/,'<span class="kvb">$1</span>'),!!kv).replace(/\[(.+?)\]/g,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
 const roleOf=p=>p[p.length-1];
 function capRow(parts,txt,labels,extraCls){const a=document.createElement('div');a.className='anatomy'+(extraCls?' '+extraCls:'');let i=0;
   while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb=CAPLB;
@@ -362,7 +376,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
 
 function render(){stairs();const st=cs();work.innerHTML='';
   const t=document.createElement('div');t.className='task';t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+st.what+'</span>';
-  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
+  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(st.type==='blocks'||level==='basic')?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
   if(st.type==='blocks'){work.appendChild(lanes('pool','ans',st.showKo,false,'ok'))}
   if(st.type==='reorder'){work.appendChild(lanes('kpool','kans',false,true,'koOk'));
@@ -373,7 +387,7 @@ function render(){stairs();const st=cs();work.innerHTML='';
     work.appendChild(tabs);const grid=document.createElement('div');grid.className='ggrid';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
       const tag=(PAGE.tagMap||{})[it.k]||it.k;
-      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
+      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko,it.kv)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
       c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
@@ -441,7 +455,7 @@ const MAN=[
  ['남은 단어 = 꾸밈','누구를 꾸미나? 그 명사 바로 뒤에 상자로 붙여라'],
  ['검산','동사는 하나? 단어 수? 〈보기〉 다 썼나?']];
 let mstep=0;
-const plainKo=t=>t.replace(/[\[\]{}]/g,'');
+const plainKo=t=>t.replace(/[\[\]{}⟨⟩⟪⟫]/g,'');
 function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery'?S0.items[gsel]:S0;const parts=core(st);m.innerHTML='';
   const h=document.createElement('h2');h.innerHTML='<span><small>막히면 꺼내 보기</small>문장 조립 설명서</span>';
   const x=document.createElement('button');x.className='btn';x.textContent='닫기';x.onclick=()=>{m.hidden=true};h.appendChild(x);m.appendChild(h);
@@ -451,9 +465,9 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   m.appendChild(ul);
   const d=document.createElement('div');d.className='mdemo';
   let ko=st.ko;
-  if(mstep>=1)ko=ko.replace(st.kv,'§'+st.kv+'§');
-  let html=ko.replace(/\[(.+?)\]/,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
-  html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');
+  if(mstep>=1)ko=markKv(ko,st.kv);
+  let html=ko.replace(/\[(.+?)\]/g,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
+  html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');html=subHTML(html,mstep>=1);
   const k=document.createElement('div');k.className='ko2';k.innerHTML=html;d.appendChild(k);
   const V=parts.filter(p=>roleOf(p)==='V');
   if(mstep===0){const c=document.createElement('ul');c.className='chk';

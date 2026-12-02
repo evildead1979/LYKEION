@@ -10,7 +10,7 @@
   --accent:#14213d; --accent-ink:#ffffff; --ok:#0e8a5f; --bad:#d1372b; --brand-red:#d1372b; --logo-bg:transparent; --hi:#fca311;
   /* 성분 색표: 종류는 유지, 톤만 팔레트에 맞춤 */
   --S:#2e56c8; --S-bg:#e3eafb;
-  --V:#d1372b; --V-bg:#fbe4e1;
+  --V:#d1527a; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#d1372b; --Xr-bg:#fbe4e1; /* 동사 = GR DRILL 핑크 형광 #FBD3DC(2026-12-03) */
   --O:#0e8a7a; --O-bg:#d9f3ef;
   --C:#c27400; --C-bg:#ffefd2;
   --M:#7446c9; --M-bg:#efe7fb;
@@ -20,12 +20,12 @@
 :root,:root[data-theme="light"],:root[data-theme="dark"]{
   --bg:#14213d; --panel:#14213d; --fg:#ededed; --muted:#a3abbd; --line:#34507f; --slot:#1c2c4f;
   --accent:#fca311; --accent-ink:#14213d; --ok:#4fd1a0; --bad:#ff7a6e; --brand-red:#ff6a5c; --logo-bg:#ffffff; --hi:#fca311;
-  --S:#8fadff; --S-bg:#1f3570; --V:#ff7a6e; --V-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
+  --S:#8fadff; --S-bg:#1f3570; --V:#FBD3DC; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#ff7a6e; --Xr-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
   --C:#fcb43a; --C-bg:#3f2d0c; --M:#c3a5ff; --M-bg:#33255e; color-scheme:dark}
 :root[data-theme="dark"]{
   --bg:#14213d; --panel:#14213d; --fg:#ededed; --muted:#a3abbd; --line:#34507f; --slot:#1c2c4f;
   --accent:#fca311; --accent-ink:#14213d; --ok:#4fd1a0; --bad:#ff7a6e; --brand-red:#ff6a5c; --logo-bg:#ffffff; --hi:#fca311;
-  --S:#8fadff; --S-bg:#1f3570; --V:#ff7a6e; --V-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
+  --S:#8fadff; --S-bg:#1f3570; --V:#FBD3DC; --V-bg:#FBD3DC; --V-ink:#14213d; --Xr:#ff7a6e; --Xr-bg:#4a1d1c; --O:#5fd6c3; --O-bg:#123d42;
   --C:#fcb43a; --C-bg:#3f2d0c; --M:#c3a5ff; --M-bg:#33255e; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--ko);font-size:18px;
@@ -82,10 +82,10 @@ main{overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:
 .blk .k{font:500 15px var(--ko);opacity:.85}
 .blk.kochip{font-family:var(--ko)}
 .blk.wrong{outline:3px solid var(--bad);outline-offset:2px}
-.r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V);background:var(--V-bg)}
+.r-S{color:var(--S);background:var(--S-bg)}.r-V{color:var(--V-ink);background:var(--V-bg)}
 .r-O{color:var(--O);background:var(--O-bg)}.r-C{color:var(--C);background:var(--C-bg)}.r-M{color:var(--M);background:var(--M-bg)}
 .r-N{color:var(--fg);background:var(--slot)}
-.r-X{color:var(--V);background:var(--V-bg)}.r-A{color:var(--muted);background:var(--slot)}
+.r-X{color:var(--Xr);background:var(--Xr-bg)}.r-A{color:var(--muted);background:var(--slot)}
 :root{--A:#a3abbd;--X:#ff7a6e;--T:#8fadff;--P:#a3abbd}
 .r-P,.r-B{color:var(--muted);background:var(--slot)}:root{--B:#a3abbd}
 .r-T{color:var(--S);background:transparent;border:0!important;border-bottom:6px dashed var(--S)!important;border-radius:0}
@@ -127,6 +127,11 @@ footer .grp{display:flex;flex-wrap:wrap;gap:10px}
 .ko-sent .cap::before,.ko2 .cap::before{left:auto;right:8px;top:-20px}
 /* 주어 표시 = 파란 글자 + 굵은 파란 밑줄 (한국어·영어 공통) */
 .knoun{color:var(--S);border-bottom:6px solid var(--S);padding:0 2px}
+/* 종속절 주어·동사 = 얇은 밑줄(주절의 1/5) + 연한 색 */
+.ks{color:color-mix(in srgb,var(--S) 62%,var(--bg));border-bottom:1.2px solid currentColor;padding:0 1px}
+.kvs{color:color-mix(in srgb,var(--V) 62%,var(--bg));border-bottom:1.2px solid currentColor;padding:0 1px}
+/* 한글 주절 동사 = GR DRILL 핑크 형광 상자 (기초반 모든 칸, 실전반 1~3칸·패턴 모음) */
+.kvb{color:var(--V-ink);background:var(--V-bg);border-radius:6px;padding:0 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .blk.r-S,.w.r-S{background:transparent;border:0;border-bottom:6px solid var(--S);border-radius:0;color:var(--S)}
 .blk.r-S.wrong{outline-offset:4px}
 /* 꾸밈 표시 방식 B: 화살표 */
@@ -164,7 +169,7 @@ svg.arw polygon{fill:var(--M)}
 .gcard.sel{border-color:var(--fg)}
 .gcard .gk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .gcard .ko2{font-size:20px;font-weight:700;line-height:2.1}
-.gtrap{font:700 13px var(--ko);padding:1px 10px;border-radius:999px;border:1.5px solid var(--V);color:var(--V);white-space:nowrap}
+.gtrap{font:700 13px var(--ko);padding:1px 10px;border-radius:999px;border:1.5px solid var(--Xr);color:var(--Xr);white-space:nowrap}
 .gtag{min-width:118px;text-align:center;box-sizing:border-box;font:700 13px var(--ko);padding:2px 10px;border-radius:999px;background:var(--M-bg);color:var(--M);white-space:nowrap}
 .gcard .anatomy{padding-top:10px}
 .gcard .anatomy .w,.gcard .anatomy .cap .w{font-size:clamp(16px,1.5vw,22px);padding:4px 8px}
@@ -189,7 +194,7 @@ svg.arw polygon{fill:var(--M)}
 .mlist li.past .n{border-color:var(--fg)}
 .mdemo{border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:120px}
 .mdemo .ko2{font-size:22px;font-weight:700;line-height:2}
-.kverb{color:var(--V);border:2px solid var(--V);border-radius:8px;padding:0 6px}
+.kverb{color:var(--V-ink);background:var(--V-bg);border-radius:8px;padding:0 6px}
 .mdemo .anatomy .w,.mdemo .anatomy .cap .w{font-size:22px}
 .mrule{background:var(--fg);color:var(--panel);border-radius:10px;padding:10px 14px;font-weight:700;font-size:17px}
 .mrule em{font-style:normal;color:var(--hi)}
@@ -249,55 +254,55 @@ const PAGE={title:'명사절 that',crumb:'SEASON 1 · WEEK 04 · 4-1',head:'문�
  tagMap:{O:'목적어 that절',C:'보어 that절',appos:'명사 + that (동격)',long:'긴 주어 + is that',inside:'that절 속 수일치'},trapLabel:'함정',
  hint:'that 뒤에 주어와 동사가 다 갖춰진 완전한 문장이 왔는지 보세요.',checkLine:'that + 주어 + 동사 (완전한 문장) = ~라는 것'};
 const STEPS=[
- {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 블록이 섞여 있습니다.',type:'blocks',ko:'{제임스는} 돈이 사람을 부자로 만들지 않는다는 것을 깨달았다.',kv:'깨달았다',showKo:true,src:'G1-2025-10-43',
+ {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 쓰지 않는 블록이 섞여 있습니다.',type:'blocks',ko:'{제임스는} ⟨돈이⟩ 사람을 부자로 ⟪만들지 않는다는⟫ 것을 깨달았다.',kv:'깨달았다',showKo:true,src:'G1-2025-10-43',
   blocks:[['James','제임스는','S'],['realized','깨달았다','V'],['that','~라는 것을','O'],['money doesn’t make someone rich','돈이 사람을 부자로 만들지 않는다','O'],['what','~것을','XO'],['money doesn’t make someone richly','돈이 사람을 부유하게 만들지 않는다','XO']],
   tip:'"~라는 것을" = <b>that + 완전한 문장</b>. 그 문장 안은 2-1의 make + O + <b>형용사</b>(rich).'},
- {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'that 뒤 문장의 수일치까지 확인하며 놓으세요.',type:'blocks',ko:'{일부 과학자들은} 특정 동물들이 일종의 언어를 사용한다고 믿는다.',kv:'믿는다',showKo:true,src:'G1-2013-06-34',
+ {name:'긴 문장+뜻',tag:'2칸 · 문장이 길어짐 (뜻 블록 그대로)',what:'that 뒤 문장의 수일치까지 확인하며 놓으세요.',type:'blocks',ko:'{일부 과학자들은} ⟨특정 동물들이⟩ 일종의 언어를 ⟪사용한다고⟫ 믿는다.',kv:'믿는다',showKo:true,src:'G1-2013-06-34',
   blocks:[['Some scientists','일부 과학자들은','S'],['believe','믿는다','V'],['that','~라고','O'],['certain animals use a type of language','특정 동물들이 일종의 언어를 사용한다','O'],['certain animals uses a type of language','특정 동물들이 일종의 언어를 사용한다','XO'],['what','~것을','XO']],
   tip:'that절도 하나의 문장 → 그 안의 주어 animals(복수)에 맞춰 <b>use</b>.'},
- {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{좋은 소식은} 도시가 놀라울 만큼 회복력이 강하다는 것이다.',kv:'것이다',showKo:false,src:'G1-2021-06-35',
+ {name:'뜻 빼기',tag:'3칸 · 뜻이 빠짐 (문장 길이 그대로)',what:'블록에 뜻이 없습니다. 한국어 문장만 보고 놓으세요.',type:'blocks',ko:'{좋은 소식은} ⟨도시가⟩ 놀라울 만큼 ⟪회복력이 강하다는⟫ 것이다.',kv:'것이다',showKo:false,src:'G1-2021-06-35',
   blocks:[['The good news','좋은 소식은','S'],['is','~이다','V'],['that','~라는 것','C'],['cities are incredibly resilient','도시가 놀라울 만큼 회복력이 강하다','C'],['are','~이다','X'],['what','~것','XC']],
   tip:'news는 <b>단수</b> → is. "~은 …라는 것이다" = <b>주어 + is + that절</b>(보어).',
-  adv:{tag:'3칸 · 뜻 빼기 (실전반: 명사 + 동격 that)',ko:'[군중의] {지혜는} 부분적으로 [모든 판단이 독립적이라는] 사실에 의존한다.',kv:'의존한다',src:'G2-2016-06-40',
+  adv:{tag:'3칸 · 뜻 빼기 (실전반: 명사 + 동격 that)',ko:'[군중의] {지혜는} 부분적으로 [⟨모든 판단이⟩ ⟪독립적이라는⟫] 사실에 의존한다.',kv:'의존한다',src:'G2-2016-06-40',
    blocks:[['The wisdom','지혜는','S'],['of a crowd','군중의','M'],['partly relies on','부분적으로 의존한다','V'],['the fact','사실에','O'],['that all judgments are independent','모든 판단이 독립적이라는','M'],['which all judgments are independent','모든 판단이 독립적이라는','XM'],['partly rely on','부분적으로 의존한다','X']],
    tip:'the fact <b>that</b> + 완전한 문장 = "~라는 사실"(동격). 뒤 문장이 완전하니 which ✗. 주어 wisdom 단수 → <b>relies</b>.'}},
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · ~라는 것',what:'카드를 누르면 영어가 열립니다. that 뒤 문장이 완전한지 보세요.',type:'gallery',
   tabs:[['all','전체'],['O','목적어 that절'],['C','보어 that절']],
   items:[
-  {k:'O',ko:'{그는} 식단이 질병 예방에 중요한 역할을 한다는 것을 발견했다.',kv:'발견했다',src:'G1-2013-11-25',parts:[['He','S'],['discovered','V'],['that diet played an important role in preventing disease','O']]},
-  {k:'O',ko:'{전문가들은} 영양가 있는 아침 식사가 뇌의 연료라고 말한다.',kv:'말한다',src:'G1-2015-03-20',parts:[['Experts','S'],['say','V'],['that a nutritious breakfast is the brain’s fuel','O']]},
-  {k:'O',ko:'{그녀는} 사람들이 그 개에게 관심을 두지 않고 지나가고 있다는 것을 알아차렸다.',kv:'알아차렸다',src:'G2-2021-11-43',parts:[['She','S'],['noticed','V'],['that people were walking by without paying attention to the dog','O']]},
-  {k:'O',ko:'{과학자들은} 개구리의 조상이 물에 사는 물고기 같은 동물이었다고 믿는다.',kv:'믿는다',src:'G1-2021-03-33',parts:[['Scientists','S'],['believe','V'],['that the frogs’ ancestors were water-dwelling, fishlike animals','O']]},
-  {k:'O',ko:'{많은 사람들은} 몸을 움직이는 것이 때때로 부정적인 감정을 없앨 수 있다는 것을 알게 된다.',kv:'알게 된다',src:'G2-2017-11-29',parts:[['A lot of people','S'],['find','V'],['that physical movement can sometimes dispel negative feelings','O']]},
-  {k:'O',ko:'{현재의 경제 이론은} 이것이 발전을 도울 것이라고 시사한다.',kv:'시사한다',src:'G2-2017-11-39',parts:[['Current economic theory','S'],['suggests','V'],['that this should aid development','O']]},
-  {k:'C',ko:'{핵심은} 우리 인간이 쉽게 지루해한다는 것이다.',kv:'것이다',src:'G1-2023-11-24',parts:[['The bottom line','S'],['is','V'],['that we humans are easily bored','C']]},
-  {k:'C',ko:'{진실은} 현실 세계에서 누구도 혼자 일하지 않는다는 것이다.',kv:'것이다',src:'G2-2018-06-34',parts:[['The truth','S'],['is','V'],['that in the real world, nobody operates alone','C']]},
-  {k:'C',ko:'그러나 [사회적 비교의] {문제는} 그것이 자주 역효과를 낸다는 것이다.',kv:'것이다',src:'G2-2022-03-29',parts:[['But','A'],['the problem','S'],['with social comparison','M'],['is','V'],['that it often backfires','C']]},
-  {k:'C',ko:'{문제는} 우표가 봉투에 붙지 않았다는 것이었다.',kv:'것이었다',src:'G1-2021-09-41',parts:[['The problem','S'],['was','V'],['that the stamp didn’t stick to the envelope','C']]},
-  {k:'C',ko:'{핵심은} 그것이 \'안전한 위협\'이라는 것이다.',kv:'것이다',src:'G1-2024-06-41',parts:[['The key','S'],['is','V'],['that it is a ‘safe threat’','C']]}],
+  {k:'O',ko:'{그는} ⟨식단이⟩ 질병 예방에 중요한 역할을 ⟪한다는⟫ 것을 발견했다.',kv:'발견했다',src:'G1-2013-11-25',parts:[['He','S'],['discovered','V'],['that diet played an important role in preventing disease','O']]},
+  {k:'O',ko:'{전문가들은} ⟨영양가 있는 아침 식사가⟩ 뇌의 ⟪연료라고⟫ 말한다.',kv:'말한다',src:'G1-2015-03-20',parts:[['Experts','S'],['say','V'],['that a nutritious breakfast is the brain’s fuel','O']]},
+  {k:'O',ko:'{그녀는} ⟨사람들이⟩ 그 개에게 관심을 두지 않고 ⟪지나가고 있다는⟫ 것을 알아차렸다.',kv:'알아차렸다',src:'G2-2021-11-43',parts:[['She','S'],['noticed','V'],['that people were walking by without paying attention to the dog','O']]},
+  {k:'O',ko:'{과학자들은} ⟨개구리의 조상이⟩ 물에 사는 물고기 같은 ⟪동물이었다고⟫ 믿는다.',kv:'믿는다',src:'G1-2021-03-33',parts:[['Scientists','S'],['believe','V'],['that the frogs’ ancestors were water-dwelling, fishlike animals','O']]},
+  {k:'O',ko:'{많은 사람들은} ⟨몸을 움직이는 것이⟩ 때때로 부정적인 감정을 ⟪없앨 수 있다는⟫ 것을 알게 된다.',kv:'알게 된다',src:'G2-2017-11-29',parts:[['A lot of people','S'],['find','V'],['that physical movement can sometimes dispel negative feelings','O']]},
+  {k:'O',ko:'{현재의 경제 이론은} ⟨이것이⟩ 발전을 ⟪도울 것이라고⟫ 시사한다.',kv:'시사한다',src:'G2-2017-11-39',parts:[['Current economic theory','S'],['suggests','V'],['that this should aid development','O']]},
+  {k:'C',ko:'{핵심은} ⟨우리 인간이⟩ 쉽게 ⟪지루해한다는⟫ 것이다.',kv:'것이다',src:'G1-2023-11-24',parts:[['The bottom line','S'],['is','V'],['that we humans are easily bored','C']]},
+  {k:'C',ko:'{진실은} 현실 세계에서 ⟨누구도⟩ 혼자 ⟪일하지 않는다는⟫ 것이다.',kv:'것이다',src:'G2-2018-06-34',parts:[['The truth','S'],['is','V'],['that in the real world, nobody operates alone','C']]},
+  {k:'C',ko:'그러나 [사회적 비교의] {문제는} ⟨그것이⟩ 자주 역효과를 ⟪낸다는⟫ 것이다.',kv:'것이다',src:'G2-2022-03-29',parts:[['But','A'],['the problem','S'],['with social comparison','M'],['is','V'],['that it often backfires','C']]},
+  {k:'C',ko:'{문제는} ⟨우표가⟩ 봉투에 ⟪붙지 않았다는⟫ 것이었다.',kv:'것이었다',src:'G1-2021-09-41',parts:[['The problem','S'],['was','V'],['that the stamp didn’t stick to the envelope','C']]},
+  {k:'C',ko:'{핵심은} ⟨그것이⟩ ⟪\'안전한 위협\'이라는⟫ 것이다.',kv:'것이다',src:'G1-2024-06-41',parts:[['The key','S'],['is','V'],['that it is a ‘safe threat’','C']]}],
   adv:{tag:'패턴 모음 (실전반) · 동격 that · 긴 주어 · that절 속 수일치',tabs:[['all','전체'],['appos','명사 + that (동격)'],['long','긴 주어 + is that'],['inside','that절 속 수일치']],items:[
-    {k:'appos',ko:'[네 뇌에 뉴런 네트워크가 있다는] {생각은} 단순하게 들린다.',kv:'들린다',src:'LK',parts:[['The idea','S'],['that your brain has a network of neurons','M'],['sounds','V'],['simple','C']]},
-    {k:'appos',ko:'어찌 된 일인지 {그녀는} [우유가 지능을 높인다는] 생각을 갖게 되었다.',kv:'되었다',src:'G1-2014-06-23',parts:[['Somehow','A'],['she','S'],['had developed','V'],['the idea','O'],['that milk improved one’s intellect','M']]},
-    {k:'appos',ko:'{많은 사람들은} 여전히 [운이 성공을 결정한다는] 믿음을 갖고 있다.',kv:'있다',src:'LK',parts:[['Many people','S'],['still hold','V'],['the belief','O'],['that luck decides success','M']]},
-    {k:'appos',ko:'{이 현상은} [개인주의의 뿌리가 영국에 있다는] 사실을 반영하는 것일 수 있다.',kv:'수 있다',src:'G2-2026-09-37',parts:[['This phenomenon','S'],['may reflect','V'],['the fact','O'],['that the roots of individualism are in England','M']]},
-    {k:'long',ko:'[이유와 논증의] 한 가지 {이점은} 그것들이 겸손을 기를 수 있다는 것이다.',kv:'것이다',src:'G2-2022-09-37',parts:[['One benefit','S'],['of reasons and arguments','M'],['is','V'],['that they can foster humility','C']]},
-    {k:'long',ko:'[이것에 관한] 아이러니한 {점은} 사람들이 거의 언제나 선택지를 더 원한다고 말한다는 것이다.',kv:'것이다',src:'G2-2017-06-29',parts:[['The ironic thing','S'],['about this','M'],['is','V'],['that people nearly always say they want more choices','C']]},
-    {k:'long',ko:'한 가지 흥미로운 {사실은} 겨울잠을 자는 동물들도 수면 시간이 있다는 것이다.',kv:'것이다',src:'G2-2024-09-39',parts:[['One curious fact','S'],['is','V'],['that animals that are hibernating also have periods of sleep','C']]},
-    {k:'long',ko:'[그것이 그렇게 보이는] {이유는} 태양이 불타고 있기 때문이다.',kv:'때문이다',src:'G1-2016-03-35',parts:[['The reason','S'],['it looks that way','M'],['is','V'],['that the sun is on fire','C']]},
-    {k:'long',ko:'{와이즈먼의 결론은} 어려움에 부딪혔을 때 \'운 나쁜\' 사람들이 덜 유연하다는 것이었다.',kv:'것이었다',src:'G2-2018-06-33',parts:[['Wiseman’s conclusion','S'],['was','V'],['that, when faced with a challenge, ‘unlucky’ people were less flexible','C']]},
-    {k:'inside',trap:true,ko:'{그들은} [1학년 학생들이 쓰는] 속어가 자신들의 것과 매우 다르다는 것을 발견했다.',kv:'발견했다',src:'G2-2016-03-37',parts:[['They','S'],['found','V'],['that the slang used by first-year students was very different from their own','O']]},
-    {k:'inside',trap:true,ko:'{일부 심리학자들은} 우리 행동의 최대 95퍼센트가 습관으로 형성된다고 믿는다.',kv:'믿는다',src:'G2-2013-11-38',parts:[['Some psychologists','S'],['believe','V'],['that up to ninety-five percent of our behavior is formed through habit','O']]}],
+    {k:'appos',ko:'[네 뇌에 뉴런 네트워크가 ⟪있다는⟫] {생각은} 단순하게 들린다.',kv:'들린다',src:'LK',parts:[['The idea','S'],['that your brain has a network of neurons','M'],['sounds','V'],['simple','C']]},
+    {k:'appos',ko:'어찌 된 일인지 {그녀는} [⟨우유가⟩ 지능을 ⟪높인다는⟫] 생각을 갖게 되었다.',kv:'되었다',src:'G1-2014-06-23',parts:[['Somehow','A'],['she','S'],['had developed','V'],['the idea','O'],['that milk improved one’s intellect','M']]},
+    {k:'appos',ko:'{많은 사람들은} 여전히 [⟨운이⟩ 성공을 ⟪결정한다는⟫] 믿음을 갖고 있다.',kv:'있다',src:'LK',parts:[['Many people','S'],['still hold','V'],['the belief','O'],['that luck decides success','M']]},
+    {k:'appos',ko:'{이 현상은} [⟨개인주의의 뿌리가⟩ 영국에 ⟪있다는⟫] 사실을 반영하는 것일 수 있다.',kv:'수 있다',src:'G2-2026-09-37',parts:[['This phenomenon','S'],['may reflect','V'],['the fact','O'],['that the roots of individualism are in England','M']]},
+    {k:'long',ko:'[이유와 논증의] 한 가지 {이점은} ⟨그것들이⟩ 겸손을 ⟪기를 수 있다는⟫ 것이다.',kv:'것이다',src:'G2-2022-09-37',parts:[['One benefit','S'],['of reasons and arguments','M'],['is','V'],['that they can foster humility','C']]},
+    {k:'long',ko:'[이것에 관한] 아이러니한 {점은} ⟨사람들이⟩ 거의 언제나 선택지를 더 ⟪원한다고⟫ ⟪말한다는⟫ 것이다.',kv:'것이다',src:'G2-2017-06-29',parts:[['The ironic thing','S'],['about this','M'],['is','V'],['that people nearly always say they want more choices','C']]},
+    {k:'long',ko:'한 가지 흥미로운 {사실은} 겨울잠을 ⟪자는⟫ ⟨동물들도⟩ 수면 시간이 ⟪있다는⟫ 것이다.',kv:'것이다',src:'G2-2024-09-39',parts:[['One curious fact','S'],['is','V'],['that animals that are hibernating also have periods of sleep','C']]},
+    {k:'long',ko:'[⟨그것이⟩ 그렇게 ⟪보이는⟫] {이유는} ⟨태양이⟩ ⟪불타고 있기⟫ 때문이다.',kv:'때문이다',src:'G1-2016-03-35',parts:[['The reason','S'],['it looks that way','M'],['is','V'],['that the sun is on fire','C']]},
+    {k:'long',ko:'{와이즈먼의 결론은} 어려움에 부딪혔을 때 ⟨\'운 나쁜\' 사람들이⟩ 덜 ⟪유연하다는⟫ 것이었다.',kv:'것이었다',src:'G2-2018-06-33',parts:[['Wiseman’s conclusion','S'],['was','V'],['that, when faced with a challenge, ‘unlucky’ people were less flexible','C']]},
+    {k:'inside',trap:true,ko:'{그들은} [1학년 학생들이 쓰는] ⟨속어가⟩ 자신들의 것과 매우 ⟪다르다는⟫ 것을 발견했다.',kv:'발견했다',src:'G2-2016-03-37',parts:[['They','S'],['found','V'],['that the slang used by first-year students was very different from their own','O']]},
+    {k:'inside',trap:true,ko:'{일부 심리학자들은} ⟨우리 행동의 최대 95퍼센트가⟩ 습관으로 ⟪형성된다고⟫ 믿는다.',kv:'믿는다',src:'G2-2013-11-38',parts:[['Some psychologists','S'],['believe','V'],['that up to ninety-five percent of our behavior is formed through habit','O']]}],
     tip:'<b>명사 + that + 완전한 문장</b> = "~라는 명사"(동격). 뒤가 불완전하면 관계대명사. that절 안에서도 수일치는 새로 합니다(the slang used by students <b>was</b>, percent of our behavior <b>is</b>).'},
   tip:'that 뒤에 <b>주어 + 동사가 다 있는 완전한 문장</b>이면 "~라는 것". 목적어 자리(believe that …), 보어 자리(The problem is that …)에 자주 씁니다.'},
- {name:'보기로 쓰기',tag:'4칸 · 〈보기〉 단어로 직접 쓰기',what:'〈보기〉를 모두 쓰되, 필요하면 형태를 바꾸세요.',type:'write',ko:'{에디슨은} 마케팅과 발명이 통합되어야 한다는 것을 알게 되었다.',kv:'되었다',src:'G2-2019-11-33',
+ {name:'보기로 쓰기',tag:'4칸 · 〈보기〉 단어로 직접 쓰기',what:'〈보기〉를 모두 쓰되, 필요하면 형태를 바꾸세요.',type:'write',ko:'{에디슨은} ⟨마케팅과 발명이⟩ ⟪통합되어야 한다는⟫ 것을 알게 되었다.',kv:'되었다',src:'G2-2019-11-33',
   parts:[['Edison','S'],['learned','V'],['that marketing and invention must be integrated','O']],
   bogi:['Edison','learn','that','marketing and invention','must','be','integrate'],words:9,answers:['edison learned that marketing and invention must be integrated'],
   model:'Edison learned that marketing and invention must be integrated.',tip:'learned <b>that</b> + 완전한 문장. 통합<b>되는</b> 것 → must <b>be integrated</b>(1-3).'},
- {name:'내신 실전',tag:'5칸 · 내신 조건 영작',what:'조건에 맞게 영작하세요.',type:'write',ko:'{문제는} 기술과 내용이 서로 연결되어 있다는 것이다.',kv:'것이다',src:'G2-2019-09-37',
+ {name:'내신 실전',tag:'5칸 · 내신 조건 영작',what:'조건에 맞게 영작하세요.',type:'write',ko:'{문제는} ⟨기술과 내용이⟩ 서로 ⟪연결되어 있다는⟫ 것이다.',kv:'것이다',src:'G2-2019-09-37',
   parts:[['The problem','S'],['is','V'],['that the skills and the content are interconnected','C']],
   cond:['that절을 보어로 쓸 것','problem, skills, content, interconnect를 활용하되 필요하면 어형을 바꿀 것','11단어로 쓸 것'],words:11,
   answers:['the problem is that the skills and the content are interconnected'],model:'The problem is that the skills and the content are interconnected.',
-  adv:{tag:'5칸 · 내신 실전 (실전반 심화: 동격 that)',ko:'{이 편향은} [우리가 매우 지속적인 압박 환경에서 산다는] 사실에서 비롯된다.',kv:'비롯된다',src:'G2-2026-03-39',
+  adv:{tag:'5칸 · 내신 실전 (실전반 심화: 동격 that)',ko:'{이 편향은} [⟨우리가⟩ 매우 지속적인 압박 환경에서 ⟪산다는⟫] 사실에서 비롯된다.',kv:'비롯된다',src:'G2-2026-03-39',
     bogi:['this bias','come from','the fact','we','live','in a very constant pressure environment'],
     cond:['동격의 that을 사용할 것','〈보기〉를 모두 사용하되, 필요하면 어형을 바꾸고 단어를 더할 것','15단어로 쓸 것'],words:15,
     answers:['this bias comes from the fact that we live in a very constant pressure environment'],
@@ -345,7 +350,16 @@ function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElem
   const pool=document.createElement('div');pool.className='pool';
   state[poolKey].forEach((it,k)=>{const b=isKo?koEl(it):blockEl(it,showKo);b.onclick=()=>{state[poolKey].splice(k,1);state[ansKey].push(it);clearWrong();render()};pool.appendChild(b)});
   wrap.append(ll,lane,pool);return wrap}
-const koHTML=t=>t.replace(/\[(.+?)\]/,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
+const kvFull=(t,kv)=>{const r=kvOne(t,kv);return r===kv?kv:kvFull(t,r)};
+const kvOne=(t,kv)=>{const i=t.lastIndexOf(kv);if(i<0)return kv;const pre=t.slice(0,i);let m;const W='([^\\s\\[\\]{}]+)';
+  if(/^(있|없)/.test(kv)&&(m=pre.match(new RegExp(W+' (수도?|적이) $'))))return m[1]+' '+m[2]+' '+kv;
+  if(/^(않|못)/.test(kv)&&(m=pre.match(new RegExp(W+'(지는?) $'))))return m[1]+m[2]+' '+kv;
+  if(/^있/.test(kv)&&(m=pre.match(new RegExp(W+'([고어아여려]) $'))))return m[1]+m[2]+' '+kv;
+  if(/^되/.test(kv)&&(m=pre.match(new RegExp(W+'게 $'))))return m[1]+'게 '+kv;
+  if(/^한/.test(kv)&&(m=pre.match(new RegExp(W+'야 $'))))return m[1]+'야 '+kv;return kv};
+const markKv=(t,kv)=>{if(!kv)return t;const k=kvFull(t,kv);const i=t.lastIndexOf(k);return i<0?t:t.slice(0,i)+'§'+k+'§'+t.slice(i+k.length)};
+const subHTML=(t,on)=>on?t.replace(/⟨(.+?)⟩/g,'<span class="ks">$1</span>').replace(/⟪(.+?)⟫/g,'<span class="kvs">$1</span>'):t.replace(/[⟨⟩⟪⟫]/g,'');
+const koHTML=(t,kv)=>subHTML(markKv(t,kv).replace(/§(.+?)§/,'<span class="kvb">$1</span>'),!!kv).replace(/\[(.+?)\]/g,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
 const roleOf=p=>p[p.length-1];
 function capRow(parts,txt,labels,extraCls){const a=document.createElement('div');a.className='anatomy'+(extraCls?' '+extraCls:'');let i=0;
   while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb=CAPLB;
@@ -366,7 +380,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
 
 function render(){stairs();const st=cs();work.innerHTML='';
   const t=document.createElement('div');t.className='task';t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+st.what+'</span>';
-  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
+  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko,(st.type==='blocks'||level==='basic')?st.kv:null):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
   if(st.type==='blocks'){work.appendChild(lanes('pool','ans',st.showKo,false,'ok'))}
   if(st.type==='reorder'){work.appendChild(lanes('kpool','kans',false,true,'koOk'));
@@ -377,7 +391,7 @@ function render(){stairs();const st=cs();work.innerHTML='';
     work.appendChild(tabs);const grid=document.createElement('div');grid.className='ggrid';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
       const tag=(PAGE.tagMap||{})[it.k]||it.k;
-      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
+      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko,it.kv)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
       c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
@@ -445,7 +459,7 @@ const MAN=[
  ['남은 단어 = 꾸밈','누구를 꾸미나? 그 명사 바로 뒤에 상자로 붙여라'],
  ['검산','동사는 하나? 단어 수? 〈보기〉 다 썼나?']];
 let mstep=0;
-const plainKo=t=>t.replace(/[\[\]{}]/g,'');
+const plainKo=t=>t.replace(/[\[\]{}⟨⟩⟪⟫]/g,'');
 function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery'?S0.items[gsel]:S0;const parts=core(st);m.innerHTML='';
   const h=document.createElement('h2');h.innerHTML='<span><small>막히면 꺼내 보기</small>문장 조립 설명서</span>';
   const x=document.createElement('button');x.className='btn';x.textContent='닫기';x.onclick=()=>{m.hidden=true};h.appendChild(x);m.appendChild(h);
@@ -455,9 +469,9 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   m.appendChild(ul);
   const d=document.createElement('div');d.className='mdemo';
   let ko=st.ko;
-  if(mstep>=1)ko=ko.replace(st.kv,'§'+st.kv+'§');
-  let html=ko.replace(/\[(.+?)\]/,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
-  html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');
+  if(mstep>=1)ko=markKv(ko,st.kv);
+  let html=ko.replace(/\[(.+?)\]/g,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
+  html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');html=subHTML(html,mstep>=1);
   const k=document.createElement('div');k.className='ko2';k.innerHTML=html;d.appendChild(k);
   const V=parts.filter(p=>roleOf(p)==='V');
   if(mstep===0){const c=document.createElement('ul');c.className='chk';
