@@ -421,7 +421,7 @@ function render(){stairs();const st=cs();work.innerHTML='';
   decorate();
   if(!$('#manual').hidden)manual();
   $('#b-show').textContent=showing?'정답 숨기기':'정답 보기';
-  $('#b-prev').disabled=cur<=minStep();$('#b-next').disabled=cur>=STEPS.length-1;$('#b-check').disabled=state.ok||st.type==='gallery';$('#b-show').disabled=st.type==='gallery';}
+  $('#b-prev').disabled=cur<=minStep();$('#b-home').disabled=cur<=minStep();$('#b-next').disabled=cur>=STEPS.length-1;$('#b-check').disabled=state.ok||st.type==='gallery';$('#b-show').disabled=st.type==='gallery';}
 
 function check(){const st=cs(),fb=()=>$('#fb');
   if(st.type==='reorder'&&!state.koOk){const wrongAt=judge(state.kans,st.kochips.length,(it,k)=>it.b[2]===k);
