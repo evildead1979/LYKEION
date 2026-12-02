@@ -86,7 +86,9 @@ main{overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:
 .r-O{color:var(--O);background:var(--O-bg)}.r-C{color:var(--C);background:var(--C-bg)}.r-M{color:var(--M);background:var(--M-bg)}
 .r-N{color:var(--fg);background:var(--slot)}
 .r-X{color:var(--V);background:var(--V-bg)}.r-A{color:var(--muted);background:var(--slot)}
-:root{--A:#a3abbd;--X:#ff7a6e}
+:root{--A:#a3abbd;--X:#ff7a6e;--T:#8fadff;--P:#a3abbd}
+.r-P,.r-B{color:var(--muted);background:var(--slot)}:root{--B:#a3abbd}
+.r-T{color:var(--S);background:transparent;border:0!important;border-bottom:6px dashed var(--S)!important;border-radius:0}
 .src{font-size:14px;color:var(--muted);font-weight:500}
 .gsrc{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .anatomy{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
@@ -243,6 +245,8 @@ svg.arw polygon{fill:var(--M)}
 <aside class="manual" id="manual" hidden aria-label="문장 조립 설명서"></aside>
 
 <script>
+const PAGE={title:'긴 주어 수일치',crumb:'SEASON 1 · WEEK 01 · 1-1',head:'긴 주어와 동사 수일치',
+ tagMap:{sg:'단수 주어',pl:'복수 주어',qty:'수량 표현'},trapLabel:'상자 속 명사 함정',hint:'동사의 짝(상자 앞 명사)과 동사 형태를 다시 보세요.',checkLine:'짝은 상자 앞 명사'};
 const STEPS=[
  {name:'블록+뜻',tag:'1칸 · 뜻 있는 블록으로 조립',what:'블록을 눌러 영어 어순으로 놓으세요. 동사 블록 하나는 남습니다.',type:'blocks',ko:'[이 실험들의] {결과들은} 꽤 일관적이었다.',kv:'일관적이었다',showKo:true,src:'G2-2013-09-24',
   blocks:[['The results','결과들은','S'],['of these experiments','이 실험들의','M'],['were','~였다','V'],['quite consistent','꽤 일관적인','C'],['was','~였다','X']],
@@ -288,7 +292,7 @@ const STEPS=[
   tip:'상자(<b>of ~, in ~, between ~</b>) 안 명사는 동사와 상관없음. 동사의 짝은 항상 <b>상자 앞 명사</b>.'},
  {name:'보기로 쓰기',tag:'4칸 · 〈보기〉 단어로 직접 쓰기',what:'〈보기〉를 모두 쓰되, 필요하면 형태를 바꾸세요.',type:'write',ko:'[음악의] {리듬은} 사람들의 행동을 강하게 끌어당긴다.',kv:'끌어당긴다',src:'G2-2021-09-40',
   parts:[['The rhythm','S'],['of music','M'],['has','V'],['a strong pull','O'],['on people’s behavior','A']],
-  bogi:['have','the rhythm','of music','a strong pull','on people’s behavior'],words:10,answers:["the rhythm of music has a strong pull on people's behavior"],
+  bogi:['have','the rhythm','of music','a strong pull','on people’s behavior'],words:11,answers:["the rhythm of music has a strong pull on people's behavior"],
   model:'The rhythm of music has a strong pull on people’s behavior.',tip:'have → <b>has</b>. 짝은 <b>The rhythm(단수)</b>. music, people에 끌리지 마세요.'},
  {name:'내신 실전',tag:'5칸 · 내신 조건 영작',what:'조건에 맞게 영작하세요.',type:'write',ko:'[목표를 세우는 것의] {목적은} 게임에서 이기는 것이다.',kv:'것이다',src:'G1-2020-06-22',
   parts:[['The purpose','S'],['of setting goals','M'],['is','V'],['to win the game','C']],
@@ -303,9 +307,12 @@ const STEPS=[
     tip:'<b>the number of</b> + 복수 명사 → 단수 동사 <b>is</b>. small → <b>smaller</b>(than이 있으니 비교급).'},
   tip:'set → <b>setting</b>(전치사 of 뒤 동명사), goal → <b>goals</b>. 바로 앞이 goals라도 짝은 <b>The purpose</b> → <b>is</b>.'}
 ];
-const LABEL={S:'주어',V:'동사',O:'목적어',C:'보어',M:'수식',A:'부사구',X:'동사'};
-const core=st=>st.parts||st.blocks.filter(b=>b[2]!=='X');
-const srcLabel=id=>{if(!id)return '';const m=id.match(/^G(\d)-(\d{4})-(\d{2})-(\w+)/);return m?'고'+m[1]+' '+m[2]+'년 '+(+m[3])+'월 '+m[4]+'번':id};
+
+const LABEL=Object.assign({S:'주어',V:'동사',O:'목적어',C:'보어',M:'수식',A:'부사구',X:'동사',T:'진짜 주어',P:'의미상 주어',B:'by 행위자'},PAGE.labels||{});
+const CAPLB=PAGE.capLabel||'◀ 앞 명사 꾸밈',KOCAP=PAGE.koCapLabel||'꾸밈 ▶';
+const core=st=>st.parts||st.blocks.filter(b=>b[2][0]!=='X');
+const roleCls=r=>r[0]==='X'?(r.slice(1)||'V'):r;
+const srcLabel=id=>{if(!id)return '';const m=id.match(/^G(\d)-(\d{4})-(\d{2})-(\w+)/);return m?'고'+m[1]+' '+m[2]+'년 '+(+m[3])+'월 '+m[4]+'번':(id==='LK'?'리케이온 제작':id)};
 let gfilter='all',gopen=new Set(),gsel=0;
 let level='basic',cur=0,done=new Set(),state={},showing=false;
 const $=s=>document.querySelector(s),work=$('#work');
@@ -315,7 +322,7 @@ const norm=t=>t.replace(/[’‘]/g,"'").toLowerCase().replace(/[.,!?]/g,'').rep
 const cs=()=>{const st=STEPS[cur];return level==='adv'&&st.adv?Object.assign({},st,st.adv):st};
 const minStep=()=>level==='adv'?2:0;
 
-function initState(){const st=STEPS[cur];gopen=new Set();gsel=0;gfilter='all';state={phase:0,ans:[],kans:[],ok:false,koOk:false,text:''};showing=false;
+function initState(){const st=cs();gopen=new Set();gsel=0;gfilter='all';state={phase:0,ans:[],kans:[],ok:false,koOk:false,text:''};showing=false;
   state.pool=shuffle(st.blocks?st.blocks.map((b,i)=>({i,b})):[],cur*7+3);
   if(st.kochips)state.kpool=shuffle(st.kochips.map((b,i)=>({i,b})),11);}
 
@@ -324,7 +331,7 @@ function stairs(){const el=$('#stairs');el.innerHTML='';STEPS.forEach((s,i)=>{co
   b.innerHTML='<span class="sn">'+(done.has(i)?'✓':(s.num||(i<3?i+1:i)))+'</span><span class="sl">'+s.name+'</span>';b.style.height=(30+i*7)+'px';b.title=s.tag;b.onclick=()=>{cur=i;initState();render()};el.appendChild(b)})}
 
 function blockEl(item,showKo,cls){const b=document.createElement('button');const [en,ko,r]=item.b;
-  b.className='blk r-'+r+(cls?' '+cls:'');b.innerHTML=en+(showKo?'<span class="k">'+ko+'</span>':'');return b}
+  b.className='blk r-'+roleCls(r)+(cls?' '+cls:'');b.innerHTML=en+(showKo?'<span class="k">'+ko+'</span>':'');return b}
 
 function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:10px';
   const ll=document.createElement('div');ll.className='lane-label';ll.textContent=isKo?'영어 어순 한국어':'내 문장';
@@ -332,17 +339,17 @@ function lanes(poolKey,ansKey,showKo,isKo,okFlag){const wrap=document.createElem
   let cap=null;
   state[ansKey].forEach((it,k)=>{const b=isKo?koEl(it):blockEl(it,showKo);if(it.wrong)b.classList.add('wrong');
     b.onclick=()=>{if(state[okFlag])return;state[ansKey].splice(k,1);state[poolKey].push(it);clearWrong();render()};
-    if(!isKo&&it.b[2]==='M'){if(!cap){cap=document.createElement('div');cap.className='cap';cap.dataset.lb='◀ 앞 명사 꾸밈';lane.appendChild(cap);
+    if(!isKo&&it.b[2]==='M'){if(!cap){cap=document.createElement('div');cap.className='cap';cap.dataset.lb=CAPLB;lane.appendChild(cap);
         const prev=cap.previousElementSibling;if(prev)prev.classList.add('isnoun')}cap.appendChild(b)}
     else{cap=null;lane.appendChild(b)}});
   if(!state[ansKey].length){const p=document.createElement('span');p.className='note';p.textContent='아래 블록을 순서대로 누르세요';lane.appendChild(p)}
   const pool=document.createElement('div');pool.className='pool';
   state[poolKey].forEach((it,k)=>{const b=isKo?koEl(it):blockEl(it,showKo);b.onclick=()=>{state[poolKey].splice(k,1);state[ansKey].push(it);clearWrong();render()};pool.appendChild(b)});
   wrap.append(ll,lane,pool);return wrap}
-const koHTML=t=>t.replace(/\[(.+?)\]/,'<span class="cap" data-lb="꾸밈 ▶">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
+const koHTML=t=>t.replace(/\[(.+?)\]/,'<span class="cap" data-lb="'+KOCAP+'">$1</span>').replace(/\{(.+?)\}/,'<span class="knoun">$1</span>');
 const roleOf=p=>p[p.length-1];
 function capRow(parts,txt,labels,extraCls){const a=document.createElement('div');a.className='anatomy'+(extraCls?' '+extraCls:'');let i=0;
-  while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb='◀ 앞 명사 꾸밈';
+  while(i<parts.length){if(roleOf(parts[i])==='M'){const c=document.createElement('div');c.className='cap';c.dataset.lb=CAPLB;
       while(i<parts.length&&roleOf(parts[i])==='M'){const w=document.createElement('span');w.className='w r-M';w.textContent=txt(parts[i]);c.appendChild(w);i++}a.appendChild(c)}
     else{const an=document.createElement('div');an.className='an';const r=roleOf(parts[i]);
       const noun=(i+1<parts.length&&roleOf(parts[i+1])==='M');
@@ -360,7 +367,7 @@ function anatomy(st){const a=document.createElement('div');a.className='anatomy'
 
 function render(){stairs();const st=cs();work.innerHTML='';
   const t=document.createElement('div');t.className='task';t.innerHTML='<span class="tag">'+st.tag+'</span><span class="what">'+st.what+'</span>';
-  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+' (기출은행)';work.append(sr)}
+  const ko=document.createElement('div');ko.className='ko-sent';ko.innerHTML=st.ko?koHTML(st.ko):'';work.append(t);if(st.ko)work.append(ko);if(st.src&&st.type!=='gallery'){const sr=document.createElement('div');sr.className='src';sr.textContent='출처 · '+srcLabel(st.src)+(st.src==='LK'?'':' (기출은행)');work.append(sr)}
   const fb=document.createElement('div');fb.className='feedback';fb.id='fb';
   if(st.type==='blocks'){work.appendChild(lanes('pool','ans',st.showKo,false,'ok'))}
   if(st.type==='reorder'){work.appendChild(lanes('kpool','kans',false,true,'koOk'));
@@ -370,8 +377,8 @@ function render(){stairs();const st=cs();work.innerHTML='';
     const all=document.createElement('button');all.textContent=gopen.size?'모두 접기':'모두 펼치기';all.onclick=()=>{if(gopen.size)gopen.clear();else st.items.forEach((_,i)=>gopen.add(i));render()};tabs.appendChild(all);
     work.appendChild(tabs);const grid=document.createElement('div');grid.className='ggrid';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
-      const tag={sg:'단수 주어',pl:'복수 주어',qty:'수량 표현'}[it.k];
-      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">상자 속 명사 함정</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
+      const tag=(PAGE.tagMap||{})[it.k]||it.k;
+      c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
       c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
@@ -400,11 +407,11 @@ function check(){const st=cs(),fb=()=>$('#fb');
   if(st.type==='reorder'&&!state.koOk){const wrongAt=judge(state.kans,st.kochips.length,(it,k)=>it.b[2]===k);
     if(wrongAt===null){state.koOk=true;render();$('#fb').className='feedback ok';$('#fb').textContent='좋아요. 이 순서대로 영어 블록을 놓아 보세요.'}
     else bad(wrongAt,'lane-kans');return}
-  if(st.type==='blocks'||st.type==='reorder'){const wrongAt=judge(state.ans,core(st).length,(it,k)=>it.i===k&&it.b[2]!=='X');
+  if(st.type==='blocks'||st.type==='reorder'){const wrongAt=judge(state.ans,core(st).length,(it,k)=>it.i===k&&it.b[2][0]!=='X');
     if(wrongAt===null){state.ok=true;done.add(cur);render()}else bad(wrongAt,'lane-ans');return}
   if(st.type==='write'){const n=norm(state.text);if(st.answers.includes(n)){state.ok=true;done.add(cur);render()}
     else{const cnt=n?n.split(' ').length:0;render();const f=$('#fb');f.className='feedback bad';
-      f.textContent=cnt!==st.words?'단어 수를 확인하세요 ('+cnt+'/'+st.words+').':'동사의 짝(상자 앞 명사)과 동사 형태를 다시 보세요.'}}}
+      f.textContent=cnt!==st.words?'단어 수를 확인하세요 ('+cnt+'/'+st.words+').':(st.hint||PAGE.hint||'형태와 어순을 다시 보세요.')}}}
 function judge(arr,len,fn){if(arr.length<len&&arr.every((it,k)=>fn(it,k)))return 'short';let w=[];arr.forEach((it,k)=>{if(!fn(it,k))w.push(k)});return w.length?w:null}
 function bad(w,laneId){const arr=laneId==='lane-kans'?state.kans:state.ans;
   if(w!=='short')w.forEach(k=>arr[k].wrong=true);render();const f=$('#fb');f.className='feedback bad';
@@ -450,7 +457,7 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   const d=document.createElement('div');d.className='mdemo';
   let ko=st.ko;
   if(mstep>=1)ko=ko.replace(st.kv,'§'+st.kv+'§');
-  let html=ko.replace(/\[(.+?)\]/,mstep>=4?'<span class="cap" data-lb="꾸밈 ▶">$1</span>':'$1');
+  let html=ko.replace(/\[(.+?)\]/,mstep>=4?'<span class="cap" data-lb="'+KOCAP+'">$1</span>':'$1');
   html=html.replace(/\{(.+?)\}/,mstep>=2?'<span class="knoun">$1</span>':'$1').replace(/§(.+?)§/,'<span class="kverb">$1</span>');
   const k=document.createElement('div');k.className='ko2';k.innerHTML=html;d.appendChild(k);
   const V=parts.filter(p=>roleOf(p)==='V');
@@ -462,7 +469,7 @@ function manual(){const m=$('#manual');const S0=cs();const st=S0.type==='gallery
   if(mstep===3)d.appendChild(capRow(parts.filter(p=>roleOf(p)!=='M'),p=>p[0],true));
   if(mstep>=4)d.appendChild(capRow(parts,p=>p[0],true));
   if(mstep===5){const n=parts.map(p=>p[0]).join(' ').split(' ').length;const c=document.createElement('ul');c.className='chk';
-    c.innerHTML='<li>진짜 동사: <b>'+V.map(p=>p[0]).join(', ')+'</b> 하나뿐 · 짝은 상자 앞 명사</li><li>단어 수: '+n+'단어'+(st.words?' (조건 '+st.words+'단어)':'')+'</li><li>꾸밈은 명사 바로 뒤에 붙었나</li>';d.appendChild(c)}
+    c.innerHTML='<li>진짜 동사: <b>'+V.map(p=>p[0]).join(', ')+'</b> 하나뿐'+(PAGE.checkLine?' · '+PAGE.checkLine:'')+'</li><li>단어 수: '+n+'단어'+(st.words?' (조건 '+st.words+'단어)':'')+'</li><li>꾸밈은 명사 바로 뒤에 붙었나</li>';d.appendChild(c)}
   m.appendChild(d);
   const nav=document.createElement('div');nav.className='mnav';
   const pv=document.createElement('button');pv.className='btn';pv.textContent='◀ 앞 줄';pv.disabled=mstep===0;pv.onclick=()=>{mstep--;manual()};
