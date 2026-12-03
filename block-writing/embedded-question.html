@@ -197,6 +197,7 @@ svg.arw polygon{fill:var(--M)}
 .gchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px 128px}
 .gch{border:2px solid var(--line);border-radius:8px;padding:3px 10px;font-family:var(--en,inherit);font-weight:700;font-size:clamp(15px,1.3vw,18px);color:var(--fg);background:rgba(255,255,255,.04)}
 .gch.S{border-color:var(--S);color:var(--S)}
+.gch .gs{color:var(--S);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.gchips,.gcard.shut .hint{margin-left:0}}
 /* 문장 조립 설명서 */
 [hidden]{display:none!important}
@@ -292,7 +293,7 @@ const STEPS=[
  {name:'패턴 모음',num:'★',tag:'패턴 모음 · 문장 속 질문',what:'카드를 누르면 영어가 열립니다. 의문사 뒤 주어 · 동사 순서를 보세요.',type:'gallery',
   tabs:[['all','전체'],['wh','의문사 + 주어 + 동사'],['if','if · whether'],['how','how + 형용사·부사']],
   items:[
-  {k:'wh',ko:'{너는} 왜 ⟨대부분의 아이들이⟩ 채소를 ⟪싫어하는지⟫ 궁금해한 적이 있니?',kv:'있니',src:'G2-2022-11-38',parts:[['Have you ever wondered','V'],['why most children hate vegetables','O']]},
+  {k:'wh',ko:'{너는} 왜 ⟨대부분의 아이들이⟩ 채소를 ⟪싫어하는지⟫ 궁금해한 적이 있니?',kv:'있니',subj:'you',src:'G2-2022-11-38',parts:[['Have you ever wondered','V'],['why most children hate vegetables','O']]},
   {k:'wh',ko:'상자를 ⟪열었을⟫ 때 {그녀는} ⟨자기가⟩ ⟪본⟫ 것이 무엇인지 이해할 수 없었다.',kv:'없었다',src:'G2-2026-06-19',parts:[['As she opened the box','A'],['she','S'],['couldn’t understand','V'],['what she saw','O']]},
   {k:'wh',ko:'{연구자들의 목표는} ⟨이 성취도 높은 사람들이⟩ 무엇을 공통으로 ⟪가지고 있는지⟫ 알아내는 것이었다.',kv:'것이었다',src:'G1-2016-03-32',parts:[['The goal','S'],['of the researchers','M'],['was','V'],['to determine what these high­achieving people had in common','C']]},
   {k:'wh',ko:'{아무도} ⟨불이⟩ ⟪났을⟫ 때 ⟨그가⟩ 어디에 ⟪있었는지⟫ 모른다.',kv:'모른다',src:'LK',parts:[['Nobody','S'],['knows','V'],['where he was','O'],['when the fire started','A']]},
@@ -314,7 +315,7 @@ const STEPS=[
     {k:'long',ko:'{우리는} ⟨미래가⟩ ⟪어떨지에⟫ 대한 생각에서 출발한다.',kv:'출발한다',src:'G1-2023-03-34',parts:[['We','S'],['begin','V'],['with an idea','A'],['about how the future will be','M']]},
     {k:'long',ko:'[서로 처음인] {구성원들은} 언제 어떻게 소통해야 할지 그저 이해하지 못한다.',kv:'못한다',src:'G2-2014-09-30',parts:[['Members','S'],['new to one another','M'],['simply don’t understand','V'],['when and how to communicate','O']]},
     {k:'think',ko:'{너는} ⟨무엇이⟩ 좋은 리더를 ⟪만든다고⟫ 생각하니?',kv:'생각하니',src:'LK',parts:[['What','S'],['do you think','A'],['makes','V'],['a good leader','O']]},
-    {k:'think',ko:'{너는} ⟨그가⟩ 돈을 어디에 ⟪숨겼다고⟫ 생각하니?',kv:'생각하니',src:'LK',parts:[['Where','A'],['do you think','V'],['he hid the money','O']]},
+    {k:'think',ko:'{너는} ⟨그가⟩ 돈을 어디에 ⟪숨겼다고⟫ 생각하니?',kv:'생각하니',subj:'you',src:'LK',parts:[['Where','A'],['do you think','V'],['he hid the money','O']]},
     {k:'think',ko:'{너는} ⟨누가⟩ 그 경기에서 ⟪이길 거라고⟫ 생각하니?',kv:'생각하니',src:'LK',parts:[['Who','S'],['do you think','A'],['will win','V'],['the game','O']]}],
     tip:'의문사가 주어면 <b>의문사 + 동사</b>(who broke). 보어 자리 be동사는 맨 뒤(what your weaknesses <b>are</b>, 함정). <b>think · believe · guess</b> 질문은 의문사를 맨 앞으로(Where do you think he hid …?).'},
   tip:'문장 속 질문은 <b>의문사 + 주어 + 동사</b>(평서문 어순). 의문사가 없으면 <b>if · whether</b>. do · does · did는 사라집니다.'},
@@ -345,8 +346,11 @@ const srcLabel=id=>{if(!id)return '';const m=id.match(/^G(\d)-(\d{4})-(\d{2})-(\
 let gfilter='all',gopen=new Set(),gsel=0;
 let level='basic',cur=0,done=new Set(),state={},showing=false;
 const $=s=>document.querySelector(s),work=$('#work');
-const shuffle=(a,seed)=>{a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+const shuffle0=(a,seed)=>{a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   if(a.every((x,i)=>x.i===i)&&a.length>1)a.push(a.shift());return a};
+/* 섞기: 정답 어순으로 이어 붙은 두 블록(i 다음 i+1)과 맨 앞 정답 첫 블록이 없게 다시 섞음(2026-12-03 실장 '어순이 그대로 노출되면 시시') */
+const mixBad=a=>a.reduce((n,x,k)=>n+(k&&a[k-1].i+1===x.i?1:0),0)+(a.length>2&&a[0].i===0?1:0);
+const shuffle=(a,seed)=>{let best=null,bs=1e9;for(let t=0;t<60;t++){const r=shuffle0(a,seed+t*7919);const v=mixBad(r);if(v<bs){bs=v;best=r}if(!v)break}return best};
 const norm=t=>t.replace(/[’‘]/g,"'").toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
 const cs=()=>{const st=STEPS[cur];return level==='adv'&&st.adv?Object.assign({},st,st.adv):st};
 const minStep=()=>level==='adv'?2:0;
@@ -435,7 +439,7 @@ function render(){stairs();const st=cs();work.innerHTML='';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
       const tag=(PAGE.tagMap||{})[it.k]||it.k;
       c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko,kcolor!=='off'?it.kv:null)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
-      c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const gc=document.createElement('div');gc.className='gchips';let ord=shuffle(it.parts.map((q,j)=>({j,q})),i*13+5);if(ord.length>1&&ord.every((x,j)=>x.j===j))ord.push(ord.shift());gc.innerHTML=ord.map(x=>'<span class="gch'+(x.q[1]==='S'?' S':'')+'">'+chAns(x.q[0])+'</span>').join('');c.appendChild(gc);const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
+      c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const gc=document.createElement('div');gc.className='gchips';const ord=shuffle(it.parts.map((q,j)=>({i:j,q})),i*13+5);gc.innerHTML=ord.map(x=>'<span class="gch'+(x.q[1]==='S'?' S':'')+'">'+(it.subj&&!it.parts.some(q=>q[1]==='S')?chAns(x.q[0]).replace(new RegExp('\\b'+it.subj+'\\b'),'<span class="gs">$&</span>'):chAns(x.q[0]))+'</span>').join('');c.appendChild(gc);const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
   if(st.type==='write'){

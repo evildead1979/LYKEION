@@ -197,6 +197,7 @@ svg.arw polygon{fill:var(--M)}
 .gchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px 128px}
 .gch{border:2px solid var(--line);border-radius:8px;padding:3px 10px;font-family:var(--en,inherit);font-weight:700;font-size:clamp(15px,1.3vw,18px);color:var(--fg);background:rgba(255,255,255,.04)}
 .gch.S{border-color:var(--S);color:var(--S)}
+.gch .gs{color:var(--S);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){.gchips,.gcard.shut .hint{margin-left:0}}
 /* 문장 조립 설명서 */
 [hidden]{display:none!important}
@@ -345,8 +346,11 @@ const srcLabel=id=>{if(!id)return '';const m=id.match(/^G(\d)-(\d{4})-(\d{2})-(\
 let gfilter='all',gopen=new Set(),gsel=0;
 let level='basic',cur=0,done=new Set(),state={},showing=false;
 const $=s=>document.querySelector(s),work=$('#work');
-const shuffle=(a,seed)=>{a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+const shuffle0=(a,seed)=>{a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   if(a.every((x,i)=>x.i===i)&&a.length>1)a.push(a.shift());return a};
+/* 섞기: 정답 어순으로 이어 붙은 두 블록(i 다음 i+1)과 맨 앞 정답 첫 블록이 없게 다시 섞음(2026-12-03 실장 '어순이 그대로 노출되면 시시') */
+const mixBad=a=>a.reduce((n,x,k)=>n+(k&&a[k-1].i+1===x.i?1:0),0)+(a.length>2&&a[0].i===0?1:0);
+const shuffle=(a,seed)=>{let best=null,bs=1e9;for(let t=0;t<60;t++){const r=shuffle0(a,seed+t*7919);const v=mixBad(r);if(v<bs){bs=v;best=r}if(!v)break}return best};
 const norm=t=>t.replace(/[’‘]/g,"'").toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
 const cs=()=>{const st=STEPS[cur];return level==='adv'&&st.adv?Object.assign({},st,st.adv):st};
 const minStep=()=>level==='adv'?2:0;
@@ -435,7 +439,7 @@ function render(){stairs();const st=cs();work.innerHTML='';
     st.items.forEach((it,i)=>{if(gfilter!=='all'&&(gfilter==='trap'?!it.trap:it.k!==gfilter))return;const c=document.createElement('button');c.className='gcard'+(gsel===i?' sel':'');
       const tag=(PAGE.tagMap||{})[it.k]||it.k;
       c.innerHTML='<div class="gk"><span class="gtag">'+tag+'</span><span class="ko2">'+koHTML(it.ko,kcolor!=='off'?it.kv:null)+'</span>'+(it.trap&&gopen.has(i)?'<span class="gtrap">'+(PAGE.trapLabel||'함정')+'</span>':'')+'<span class="gsrc">'+srcLabel(it.src)+'</span></div>';
-      c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const gc=document.createElement('div');gc.className='gchips';let ord=shuffle(it.parts.map((q,j)=>({j,q})),i*13+5);if(ord.length>1&&ord.every((x,j)=>x.j===j))ord.push(ord.shift());gc.innerHTML=ord.map(x=>'<span class="gch'+(x.q[1]==='S'?' S':'')+'">'+chAns(x.q[0])+'</span>').join('');c.appendChild(gc);const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
+      c.appendChild(capRow(it.parts,p=>p[0],false));if(!gopen.has(i)){c.classList.add('shut');const gc=document.createElement('div');gc.className='gchips';const ord=shuffle(it.parts.map((q,j)=>({i:j,q})),i*13+5);gc.innerHTML=ord.map(x=>'<span class="gch'+(x.q[1]==='S'?' S':'')+'">'+(it.subj&&!it.parts.some(q=>q[1]==='S')?chAns(x.q[0]).replace(new RegExp('\\b'+it.subj+'\\b'),'<span class="gs">$&</span>'):chAns(x.q[0]))+'</span>').join('');c.appendChild(gc);const h=document.createElement('div');h.className='hint';h.textContent='눌러서 영어 보기';c.appendChild(h)}
       c.onclick=()=>{gsel=i;if(gopen.has(i))gopen.delete(i);else gopen.add(i);render()};grid.appendChild(c)});
     work.appendChild(grid);const n=document.createElement('div');n.className='note';n.innerHTML=st.tip;work.appendChild(n)}
   if(st.type==='write'){
